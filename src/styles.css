@@ -1,0 +1,161 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+ * Brand font
+ * Drop the font file in /public/fonts and update the src below.
+ * ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Deux';
+  src: url('/fonts/deux.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Satoshi (Fontshare, ITF Free Font License, see /fonts/satoshi-license.txt) */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi-variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi-variable-italic.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------
+ * Deux22 brand palette (sampled from the design)
+ * ------------------------------------------------------------------ */
+@theme {
+  /* Satoshi: all text by default */
+  --font-sans: 'Satoshi', ui-sans-serif, system-ui, sans-serif;
+  /* Deux: titles only (font-display, and h1-h6 by default) */
+  --font-display: 'Deux', 'Arial Black', Impact, sans-serif;
+
+  --color-ink: #000000;
+  --color-sand: #e7e2dd;
+  --color-cream: #fbf8f4;
+
+  --color-sun-50: #fff9e0;
+  --color-sun-100: #fff0b3;
+  --color-sun-200: #ffe57a;
+  --color-sun-300: #ffda48;
+  --color-sun-400: #f8d446;
+  --color-sun-500: #eecc43;
+  --color-sun-600: #e1c040;
+  --color-sun-700: #d3b33b;
+  --color-sun-800: #a88d2c;
+  --color-sun-900: #6e5c1c;
+
+  --color-lime: #b6e13c;
+  --color-lime-deep: #5fae1f;
+  --color-luchador: #f7a1b4;
+  --color-chili: #ff5a1a;
+
+  --radius-card: 0.5rem;
+
+  /* hero switches from stacked (mobile) to side by side */
+  --breakpoint-hero: 56.25rem;
+}
+
+/* shadcn/ui tokens, mapped onto the brand */
+:root {
+  --background: var(--color-sand);
+  --foreground: var(--color-ink);
+  --card: var(--color-cream);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-cream);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-ink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-sun-300);
+  --secondary-foreground: var(--color-ink);
+  --muted: #ddd7d1;
+  --muted-foreground: #5b5650;
+  --accent: var(--color-sun-300);
+  --accent-foreground: var(--color-ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: #d4cdc6;
+  --input: #d4cdc6;
+  --ring: var(--color-ink);
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* The hero's yellow gradient (52deg, measured from the design) */
+@utility bg-sun-gradient {
+  background-image: linear-gradient(
+    52deg,
+    var(--color-sun-700) 0%,
+    var(--color-sun-600) 30%,
+    var(--color-sun-500) 59%,
+    var(--color-sun-400) 79%,
+    var(--color-sun-300) 92%
+  );
+}
+
+/* Trims a text box to exactly its cap height, so positioning matches the design */
+@utility text-trim-cap {
+  text-box: trim-both cap alphabetic;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #app {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* TEMP: lets you scroll to test the hero parallax. Remove when more sections exist. */
+    min-height: 200vh;
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
