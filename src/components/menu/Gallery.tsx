@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
 import { useLenis } from 'lenis/react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { MotionValue } from 'motion/react'
 
 import { EASE } from '#/components/motion/primitives'
@@ -166,7 +167,7 @@ function Lightbox({
 
   const shot = index === null ? null : shots[index]
 
-  return (
+  const box = (
     <AnimatePresence>
       {shot && index !== null && (
         <motion.div
@@ -237,6 +238,11 @@ function Lightbox({
       )}
     </AnimatePresence>
   )
+  // On <body>: the sections move while scrolling (Flow), and a fixed
+  // overlay inside a transformed parent would be stuck to it
+  return typeof document === 'undefined'
+    ? box
+    : createPortal(box, document.body)
 }
 
 function LightboxButton({

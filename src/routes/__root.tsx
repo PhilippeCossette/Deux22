@@ -10,6 +10,9 @@ import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 
 import appCss from '../styles.css?url'
 import { SmoothScroll } from '#/components/SmoothScroll'
+import { SiteNav } from '#/components/nav/SiteNav'
+import { SiteFooter } from '#/components/footer/SiteFooter'
+import { ContactSection } from '#/components/contact/ContactSection'
 
 import type { QueryClient } from '@tanstack/react-query'
 
@@ -49,7 +52,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       {/* Browser extensions (e.g. ColorZilla) add attributes to <body> before React hydrates */}
       <body suppressHydrationWarning>
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <SiteNav />
+          {children}
+          <ContactSection />
+          <SiteFooter />
+        </SmoothScroll>
         <TanStackDevtools
           config={{
             position: 'bottom-right',

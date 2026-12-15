@@ -57,7 +57,7 @@ export const FIGURES = {
 
 /**
  * A character rising from the hero's bottom-right corner, partly off-screen.
- * Needs a `tall` hero (its size is worked out from the hero's height).
+ * Its size is worked out from the hero's height.
  */
 export type HeroPeek = {
   src: string
@@ -85,7 +85,7 @@ export const PEEKS = {
     height: 0.82,
     hide: -0.35,
     rotate: 10,
-    mobile: { height: 0.85, tabletHeight: 1, hide: 0.1 },
+    mobile: { height: 1.05, tabletHeight: 1, hide: 0.1 },
   },
 } satisfies Record<string, HeroPeek>
 
@@ -122,7 +122,6 @@ export function HeroSecondary({
   banner,
   figure = null,
   peek = PEEKS.luchador,
-  tall = false,
 }: {
   title: string
   subtitle?: string
@@ -134,13 +133,6 @@ export function HeroSecondary({
    * changes). The standing luchador by default; pass `null` for none.
    */
   peek?: HeroPeek | null
-  /**
-   * Side-by-side layout, size like the home hero: the height follows the screen
-   * (hero + band fill it), capped at the home hero's 1280×716 proportions.
-   * Otherwise 75% of the screen. Stacked: 70% of the screen, 80% from 640px.
-   * (Side by side = from 900px, or from 640px in landscape: see `side:`.)
-   */
-  tall?: boolean
 }) {
   return (
     <header
@@ -152,16 +144,17 @@ export function HeroSecondary({
           banner ? '' : 'rounded-b-lg',
           // --hh: the hero's height
           // stacked (phones, portrait tablets): 70% of the screen, 80% from 640px
-          '[--hh:70svh] sm:[--hh:80svh]',
-          tall
-            ? 'side:[--hh:min(calc(100svh-var(--band)),calc(100vw*716/1280))]'
-            : 'side:[--hh:min(75svh,calc(100vw*716/1280))]',
+          '[--hh:max(70svh,32rem)] sm:[--hh:80svh]',
+          // Same height on every page (with or without a band):
+          // side by side, like the home hero (the screen minus the band's
+          // room, capped at 1280×716 proportions)
+          'side:[--hh:min(calc(100svh-5rem),calc(100vw*716/1280))]',
         ].join(' ')}
         style={peek ? peekVars(peek) : undefined}
       >
         <div
           className={[
-            'mx-auto flex max-w-[1280px] flex-col justify-between px-4 pt-6 pb-10 sm:px-8 md:pb-14',
+            'mx-auto flex max-w-[1280px] flex-col justify-between px-4 pt-24 pb-10 sm:px-8 md:pb-14',
             'h-full',
             // With a peeking character, stacked: the text sits at the top and
             // the character fills the space under it. Side by side: the
@@ -169,13 +162,32 @@ export function HeroSecondary({
             peek ? 'relative gap-8 side:static' : 'relative gap-24',
           ].join(' ')}
         >
-          <Link
-            to="/"
-            className="text-ink inline-flex w-fit items-center gap-2 text-sm font-medium"
+          {/* Back to home: above the character's layer (z-20). Below lg it
+              sits on the nav's row, mirroring the menu button (same size,
+              same inset as the nav: 0.75rem/1.5rem + the bar's 0.375rem) */}
+          <motion.div
+            className="absolute top-[1.125rem] left-[1.125rem] z-20 w-fit sm:left-[1.875rem] md:top-[1.375rem] lg:relative lg:top-auto lg:left-auto"
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
           >
-            <ArrowLeft className="size-4" />
-            Deux22
-          </Link>
+            <Link
+              to="/"
+              aria-label="Retour à l’accueil"
+              className="group bg-ink hover:bg-cream focus-visible:ring-ink focus-visible:ring-offset-sun-300 relative flex size-12 items-center justify-center overflow-hidden rounded-full shadow-sm transition-colors duration-300 outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+            >
+              {/* On hover the arrow slides out to the left and a copy slides
+                  in from the right */}
+              <ArrowLeft
+                aria-hidden="true"
+                className="text-cream group-hover:text-ink size-5 transition duration-300 ease-out group-hover:-translate-x-10"
+              />
+              <ArrowLeft
+                aria-hidden="true"
+                className="text-ink absolute size-5 translate-x-10 transition duration-300 ease-out group-hover:translate-x-0"
+              />
+            </Link>
+          </motion.div>
 
           <AnimatePresence mode="wait">
             {/* The wrapper's own (invisible) exit keeps the old title on screen
@@ -230,7 +242,7 @@ export function HeroSecondary({
             // Stacked: the space under the text (a size container, so the
             // character can be sized from its height), bleeding to the edges.
             // Side by side: covers the whole hero.
-            <div className="relative -mx-4 -mb-10 min-h-0 flex-1 [container-type:size] sm:-mx-8 md:-mb-14 side:absolute side:inset-0 side:m-0 side:[container-type:normal]">
+            <div className="pointer-events-none relative -mx-4 -mb-10 min-h-0 flex-1 [container-type:size] sm:-mx-8 md:-mb-14 side:absolute side:inset-0 side:m-0 side:[container-type:normal]">
               <AnimatePresence>
                 <Peek key={title} peek={peek} />
               </AnimatePresence>

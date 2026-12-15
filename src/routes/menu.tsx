@@ -17,6 +17,7 @@ import { ExploreLinks } from '#/components/page/ExploreLinks'
 import { HeroSecondary } from '#/components/hero/HeroSecondary'
 import { MENU } from '#/content/drinks'
 import { FOOD } from '#/content/food'
+import { Flow } from '#/components/motion/Flow'
 
 type Carte = 'bouffe' | 'bar'
 
@@ -115,63 +116,63 @@ function MenuPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <HeroSecondary
-        {...HEROES[carte]}
-        tall
-        banner={{
-          items: [
-            'Happy hour',
-            `${hour(hh.start)} à ${hour(hh.end)}`,
-            hh.days,
-            `${hh.discountPercent}% de rabais`,
-          ],
-        }}
-      />
-
       <main>
-        <div ref={boardRef}>
-          <motion.div
-            key={boardCarte}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4 }}
-          >
-            {boardCarte === 'bar' ? (
-              <MenuBoard categories={MENU.categories} switcher={switcher} />
-            ) : (
-              <MenuBoard
-                categories={FOOD.categories}
-                options={FOOD.options}
-                switcher={switcher}
-              />
-            )}
-          </motion.div>
-        </div>
-
-        {/* Gallery */}
-        <section
-          aria-labelledby="gallery-title"
-          className="mx-auto max-w-[1280px] px-4 py-20 sm:px-8 md:py-28"
-        >
-          <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
-            <h2
-              id="gallery-title"
-              className="text-ink text-[clamp(3rem,12vw,7rem)] leading-none uppercase"
+        <Flow>
+          <HeroSecondary
+            {...HEROES[carte]}
+            banner={{
+              items: [
+                'Happy hour',
+                `${hour(hh.start)} à ${hour(hh.end)}`,
+                hh.days,
+                `${hh.discountPercent}% de rabais`,
+              ],
+            }}
+          />
+          <div ref={boardRef}>
+            <motion.div
+              key={boardCarte}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4 }}
             >
-              <RiseTitle text="En images" onView />
-            </h2>
-            <FadeUp>
-              <p className="text-ink/70 max-w-xs text-base md:text-right">
-                Un aperçu du bar, de la bouffe et de la boutique.
-              </p>
-            </FadeUp>
+              {boardCarte === 'bar' ? (
+                <MenuBoard categories={MENU.categories} switcher={switcher} />
+              ) : (
+                <MenuBoard
+                  categories={FOOD.categories}
+                  options={FOOD.options}
+                  switcher={switcher}
+                />
+              )}
+            </motion.div>
           </div>
-          <Gallery shots={SHOTS} />
-        </section>
 
-        <section className="mx-auto max-w-[1280px] px-4 pb-24 sm:px-8 md:pb-36">
-          <ExploreLinks />
-        </section>
+          {/* Gallery */}
+          <section
+            aria-labelledby="gallery-title"
+            className="mx-auto max-w-[1280px] px-4 py-20 sm:px-8 md:py-28"
+          >
+            <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
+              <h2
+                id="gallery-title"
+                className="text-ink text-[clamp(3rem,12vw,7rem)] leading-none uppercase"
+              >
+                <RiseTitle text="En images" onView />
+              </h2>
+              <FadeUp>
+                <p className="text-ink/70 max-w-xs text-base md:text-right">
+                  Un aperçu du bar, de la bouffe et de la boutique.
+                </p>
+              </FadeUp>
+            </div>
+            <Gallery shots={SHOTS} />
+          </section>
+
+          <section className="mx-auto max-w-[1280px] px-4 pb-24 sm:px-8 md:pb-36">
+            <ExploreLinks />
+          </section>
+        </Flow>
       </main>
     </MotionConfig>
   )

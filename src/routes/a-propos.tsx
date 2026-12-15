@@ -24,6 +24,7 @@ import {
   MISSION,
 } from '#/content/about'
 import { usePrefersReducedMotion } from '#/lib/use-prefers-reduced-motion'
+import { Flow } from '#/components/motion/Flow'
 
 export const Route = createFileRoute('/a-propos')({
   head: () => ({ meta: [{ title: 'Le concept · Deux22' }] }),
@@ -34,55 +35,57 @@ function ConceptPage() {
   return (
     <MotionConfig reducedMotion="user">
       <main>
-        <HeroSecondary title="Le concept" subtitle="À propos" />
+        <Flow>
+          <HeroSecondary title="Le concept" subtitle="À propos" />
 
-        {/* Concept */}
-        <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8 md:py-36">
-          <WordReveal
-            tokens={CONCEPT_STATEMENT}
-            className="max-w-5xl text-[clamp(1.9rem,4.4vw,4rem)] leading-[1.08] font-medium tracking-tight"
-          />
-          <div className="mt-16 grid gap-8 text-lg leading-relaxed md:mt-24 md:grid-cols-2 md:gap-16 md:text-xl">
-            <FadeUp>
-              <p>{CONCEPT_ADDRESS}</p>
-            </FadeUp>
-            <FadeUp delay={0.1}>
-              <p>{CONCEPT_HISTORY}</p>
-            </FadeUp>
-          </div>
-          <Stats className="mt-16 md:mt-24" />
-        </section>
+          {/* Concept */}
+          <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8 md:py-36">
+            <WordReveal
+              tokens={CONCEPT_STATEMENT}
+              className="max-w-5xl text-[clamp(1.9rem,4.4vw,4rem)] leading-[1.08] font-medium tracking-tight"
+            />
+            <div className="mt-16 grid gap-8 text-lg leading-relaxed md:mt-24 md:grid-cols-2 md:gap-16 md:text-xl">
+              <FadeUp>
+                <p>{CONCEPT_ADDRESS}</p>
+              </FadeUp>
+              <FadeUp delay={0.1}>
+                <p>{CONCEPT_HISTORY}</p>
+              </FadeUp>
+            </div>
+            <Stats className="mt-16 md:mt-24" />
+          </section>
 
-        {/* Mission */}
-        <section aria-labelledby="mission-title" className="pb-24 md:pb-36">
-          <h2 id="mission-title" className="sr-only">
-            La mission
-          </h2>
-          <Marquee
-            baseVelocity={-2.5}
-            className="bg-chili text-ink py-6 md:py-8"
-          >
-            <span className="font-display px-6 text-[clamp(3rem,9vw,8rem)] leading-none uppercase md:px-10">
-              Rassembler les gens et les cultures
-            </span>
-            <SunMark className="text-ink w-24 md:w-36" />
-          </Marquee>
-          <div className="mx-auto max-w-[1280px] px-4 pt-12 sm:px-8 md:pt-16">
-            <FadeUp className="ml-auto max-w-2xl">
-              <p className="text-2xl leading-snug font-medium md:text-3xl">
-                {MISSION}
-              </p>
-            </FadeUp>
-          </div>
-        </section>
+          {/* Mission */}
+          <section aria-labelledby="mission-title" className="pb-24 md:pb-36">
+            <h2 id="mission-title" className="sr-only">
+              La mission
+            </h2>
+            <Marquee
+              baseVelocity={-2.5}
+              className="bg-chili text-ink py-6 md:py-8"
+            >
+              <span className="font-display px-6 text-[clamp(3rem,9vw,8rem)] leading-none uppercase md:px-10">
+                Rassembler les gens et les cultures
+              </span>
+              <SunMark className="text-ink w-24 md:w-36" />
+            </Marquee>
+            <div className="mx-auto max-w-[1280px] px-4 pt-12 sm:px-8 md:pt-16">
+              <FadeUp className="ml-auto max-w-2xl">
+                <p className="text-2xl leading-snug font-medium md:text-3xl">
+                  {MISSION}
+                </p>
+              </FadeUp>
+            </div>
+          </section>
 
-        {/* Family */}
-        <Family />
+          {/* Family */}
+          <Family />
 
-        {/* Next */}
-        <section className="mx-auto max-w-[1280px] px-4 pb-24 sm:px-8 md:pb-36">
-          <ExploreLinks exclude="concept" />
-        </section>
+          {/* Next */}
+          <section className="mx-auto max-w-[1280px] px-4 pb-24 sm:px-8 md:pb-36">
+            <ExploreLinks exclude="concept" />
+          </section>
+        </Flow>
       </main>
     </MotionConfig>
   )

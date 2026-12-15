@@ -7,6 +7,7 @@ import { FadeUp, RiseTitle, WordReveal } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
 import { HeroSecondary } from '#/components/hero/HeroSecondary'
 import { TEAM_BODY, TEAM_CLOSING, TEAM_LEAD, TEAM_ROLES } from '#/content/about'
+import { Flow } from '#/components/motion/Flow'
 
 export const Route = createFileRoute('/equipe')({
   head: () => ({ meta: [{ title: "L'équipe · Deux22" }] }),
@@ -21,54 +22,56 @@ function TeamPage() {
   return (
     <MotionConfig reducedMotion="user">
       <main>
-        <HeroSecondary title="L'équipe" subtitle="Ou la famille Deux22" />
+        <Flow>
+          <HeroSecondary title="L'équipe" subtitle="Ou la famille Deux22" />
 
-        <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8 md:py-36">
-          <WordReveal
-            tokens={TEAM_LEAD}
-            className="max-w-5xl text-[clamp(1.9rem,4.4vw,4rem)] leading-[1.08] font-medium tracking-tight"
-          />
-        </section>
+          <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8 md:py-36">
+            <WordReveal
+              tokens={TEAM_LEAD}
+              className="max-w-5xl text-[clamp(1.9rem,4.4vw,4rem)] leading-[1.08] font-medium tracking-tight"
+            />
+          </section>
 
-        <Roles />
+          <Roles />
 
-        <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8 md:py-36">
-          <FadeUp className="max-w-2xl">
-            <p className="text-lg leading-relaxed md:text-xl">{TEAM_BODY}</p>
-          </FadeUp>
+          <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8 md:py-36">
+            <FadeUp className="max-w-2xl">
+              <p className="text-lg leading-relaxed md:text-xl">{TEAM_BODY}</p>
+            </FadeUp>
 
-          <WordReveal
-            tokens={TEAM_CLOSING}
-            className="mt-24 max-w-5xl text-[clamp(1.9rem,4.4vw,4rem)] leading-[1.08] font-medium tracking-tight md:mt-36"
-          />
-        </section>
+            <WordReveal
+              tokens={TEAM_CLOSING}
+              className="mt-24 max-w-5xl text-[clamp(1.9rem,4.4vw,4rem)] leading-[1.08] font-medium tracking-tight md:mt-36"
+            />
+          </section>
 
-        {/* Welcome */}
-        <section className="relative mx-auto max-w-[1280px] overflow-x-clip px-4 pb-24 sm:px-8 md:pb-36">
-          <h2 className="text-[min(17vw,10rem)] leading-none uppercase">
-            <RiseTitle text="Bienvenue au Deux22!" onView />
-          </h2>
-          <motion.img
-            src={character}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="pointer-events-none mt-6 ml-auto w-64 select-none md:absolute md:right-8 md:-bottom-6 md:mt-0 md:w-96"
-            initial={{ opacity: 0, x: 120, rotate: 20 }}
-            whileInView={{ opacity: 1, x: 0, rotate: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{
-              type: 'spring',
-              stiffness: 90,
-              damping: 12,
-              delay: 0.4,
-            }}
-          />
-        </section>
+          {/* Welcome */}
+          <section className="relative mx-auto max-w-[1280px] overflow-x-clip px-4 pb-24 sm:px-8 md:pb-36">
+            <h2 className="text-[min(17vw,10rem)] leading-none uppercase">
+              <RiseTitle text="Bienvenue au Deux22!" onView />
+            </h2>
+            <motion.img
+              src={character}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="pointer-events-none mt-6 ml-auto w-64 select-none md:absolute md:right-8 md:-bottom-6 md:mt-0 md:w-96"
+              initial={{ opacity: 0, x: 120, rotate: 20 }}
+              whileInView={{ opacity: 1, x: 0, rotate: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{
+                type: 'spring',
+                stiffness: 90,
+                damping: 12,
+                delay: 0.4,
+              }}
+            />
+          </section>
 
-        <section className="mx-auto max-w-[1280px] px-4 pb-24 sm:px-8 md:pb-36">
-          <ExploreLinks exclude="equipe" />
-        </section>
+          <section className="mx-auto max-w-[1280px] px-4 pb-24 sm:px-8 md:pb-36">
+            <ExploreLinks exclude="equipe" />
+          </section>
+        </Flow>
       </main>
     </MotionConfig>
   )

@@ -121,7 +121,8 @@ export function MenuBoard({
       {/* Sticky tabs */}
       <div
         ref={barRef}
-        className="bg-sand/85 border-ink/10 sticky top-0 z-30 border-b backdrop-blur-md"
+        // sits under the site nav while it shows (it sets --nav-h)
+        className="bg-sand/85 border-ink/10 sticky top-(--nav-h,0px) z-30 border-b backdrop-blur-md transition-[top] duration-[450ms] ease-out"
       >
         <div className="mx-auto flex max-w-[1280px] items-center gap-2 px-4 sm:gap-4 sm:px-8">
           {switcher}

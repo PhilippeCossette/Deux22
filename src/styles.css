@@ -175,3 +175,67 @@
     @apply font-display;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* La place: the map (PlaceMap.tsx)                                    */
+/* ------------------------------------------------------------------ */
+
+/* OpenStreetMap tiles washed into the site's warm sand */
+.place-map .leaflet-tile-pane {
+  filter: grayscale(1) sepia(0.3) brightness(1.04) contrast(0.95);
+}
+.place-map.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-sand);
+}
+
+.place-map .leaflet-control-attribution {
+  background: rgb(251 248 244 / 0.8);
+  font-size: 0.65rem;
+}
+
+/* The Deux22 pin: an orange map pin (its tip on the address) with the
+   luchador in its window. It drops in once. */
+.deux-pin {
+  position: relative;
+}
+.deux-pin__body {
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: var(--color-chili);
+  border: 3px solid var(--color-ink);
+  /* square with three round corners; turned so the sharp one points down */
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: -6px 6px 16px -6px rgb(0 0 0 / 0.45);
+  animation: deux-drop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.deux-pin__body img {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 2.5px solid var(--color-ink);
+  background: var(--color-luchador);
+  /* turned back upright */
+  transform: rotate(45deg);
+}
+@keyframes deux-drop {
+  from {
+    transform: translateY(-40px) rotate(-45deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(-45deg);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deux-pin__body {
+    animation: none;
+  }
+}
