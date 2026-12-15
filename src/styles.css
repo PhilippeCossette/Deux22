@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'lenis/dist/lenis.css';
 @plugin '@tailwindcss/typography';
 
 @import 'tw-animate-css';
@@ -146,8 +147,6 @@
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    /* TEMP: lets you scroll to test the hero parallax. Remove when more sections exist. */
-    min-height: 200vh;
     overflow-x: hidden;
   }
   h1,

@@ -190,10 +190,10 @@ function PillarRow({
         />
 
         {/* Content: max 1280px */}
-        <div className="relative mx-auto flex max-w-[1280px] flex-col gap-3 px-4 py-5 sm:px-8 sm:py-6 md:flex-row md:items-center md:gap-8">
+        <div className="relative mx-auto flex max-w-[1280px] flex-col gap-3 px-4 py-5 sm:px-8 sm:py-6 lg:flex-row lg:items-center lg:gap-8">
           {/* Index + tagline */}
-          <div className="flex items-baseline justify-between gap-4 md:w-48 md:shrink-0 md:flex-col md:items-start md:gap-2">
-            <span className="text-right text-sm leading-snug opacity-80 md:text-left md:text-lg">
+          <div className="flex items-baseline justify-between gap-4 lg:w-48 lg:shrink-0 lg:flex-col lg:items-start lg:gap-2">
+            <span className="text-right text-sm leading-snug opacity-80 md:text-base lg:text-left lg:text-lg">
               {pillar.tagline}
             </span>
           </div>
@@ -201,7 +201,10 @@ function PillarRow({
           {/* The word */}
           <motion.span
             style={{ x }}
-            className="font-display block min-w-0 flex-1 text-[min(19vw,13.5rem)] leading-[0.8] xl:text-[10.5rem] font-black uppercase"
+            // Stacked below lg (full-width word). Side by side from lg: sized to the
+            // room left beside the tagline (192px) and arrow (80px) + gaps/padding,
+            // with a margin for the scroll drift; capped at 10.5rem.
+            className="font-display block min-w-0 flex-1 text-[min(19vw,13.5rem)] leading-[0.8] font-black uppercase lg:text-[min(10.5rem,calc((min(100vw,1280px)-400px)/4.8))]"
           >
             <span className="sr-only">{pillar.word}</span>
             <RollingWord word={pillar.word} offset={index * 3} />
@@ -210,7 +213,7 @@ function PillarRow({
           {/* Arrow */}
           <motion.span
             aria-hidden="true"
-            className="border-current/30 absolute top-5 right-4 hidden size-14 items-center justify-center rounded-full border sm:right-8 md:static md:flex md:size-20 xl:size-16 "
+            className="border-current/30 absolute top-5 right-4 hidden size-14 items-center justify-center rounded-full border sm:right-8 lg:static lg:flex lg:size-20 xl:size-16"
             variants={{
               hidden: { rotate: 45, scale: 0.6, opacity: 0 },
               visible: { rotate: 45, scale: 0.85, opacity: 1 },
