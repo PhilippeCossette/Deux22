@@ -39,7 +39,7 @@ type Pillar = {
 const PILLARS: Array<Pillar> = [
   {
     word: 'Bar',
-    href: '#bar',
+    href: '/menu?carte=bar',
     tagline: 'Mezcal, cocktails & bières locales',
     fill: 'bg-sun-300',
     sticker: drink,
@@ -47,7 +47,7 @@ const PILLARS: Array<Pillar> = [
   },
   {
     word: 'Bouffe',
-    href: '#bouffe',
+    href: '/menu?carte=bouffe',
     tagline: 'Tacos, ceviche & cuisine de rue',
     fill: 'bg-chili',
     sticker: tacos,

@@ -13,7 +13,7 @@ import type { MotionValue } from 'motion/react'
 import { SunMark } from '#/components/hero/SunMark'
 import { FadeUp, Marquee, WordReveal } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
-import { PageHeader } from '#/components/page/PageHeader'
+import { HeroSecondary } from '#/components/hero/HeroSecondary'
 import { Stats } from '#/components/sections/Stats'
 import {
   CONCEPT_ADDRESS,
@@ -34,7 +34,7 @@ function ConceptPage() {
   return (
     <MotionConfig reducedMotion="user">
       <main>
-        <PageHeader title="Le concept" kicker="À propos" />
+        <HeroSecondary title="Le concept" subtitle="À propos" />
 
         {/* Concept */}
         <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8 md:py-36">

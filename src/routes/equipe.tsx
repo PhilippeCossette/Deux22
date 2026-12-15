@@ -5,7 +5,7 @@ import { useRef } from 'react'
 import character from '#/assets/hero/character.png'
 import { FadeUp, RiseTitle, WordReveal } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
-import { PageHeader } from '#/components/page/PageHeader'
+import { HeroSecondary } from '#/components/hero/HeroSecondary'
 import { TEAM_BODY, TEAM_CLOSING, TEAM_LEAD, TEAM_ROLES } from '#/content/about'
 
 export const Route = createFileRoute('/equipe')({
@@ -21,7 +21,7 @@ function TeamPage() {
   return (
     <MotionConfig reducedMotion="user">
       <main>
-        <PageHeader title="L'équipe" kicker="Ou la famille Deux22" />
+        <HeroSecondary title="L'équipe" subtitle="Ou la famille Deux22" />
 
         <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8 md:py-36">
           <WordReveal

@@ -6,6 +6,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Inner-page heroes: text beside the character (instead of stacked) from
+   900px, or from 640px when the screen is wider than tall (landscape) */
+@custom-variant side {
+  @media (min-width: 56.25rem),
+    (min-width: 40rem) and (orientation: landscape) {
+    @slot;
+  }
+}
+
 /* ------------------------------------------------------------------
  * Brand font
  * Drop the font file in /public/fonts and update the src below.
@@ -134,6 +143,14 @@
 /* Trims a text box to exactly its cap height, so positioning matches the design */
 @utility text-trim-cap {
   text-box: trim-both cap alphabetic;
+}
+
+/* Horizontal scrollers that should not show a scrollbar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @layer base {

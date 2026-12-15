@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as EquipeRouteImport } from './routes/equipe'
 import { Route as LaPlaceRouteImport } from './routes/la-place'
+import { Route as MenuRouteImport } from './routes/menu'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const LaPlaceRoute = LaPlaceRouteImport.update({
   path: '/la-place',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MenuRoute = MenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/equipe': typeof EquipeRoute
   '/la-place': typeof LaPlaceRoute
+  '/menu': typeof MenuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/equipe': typeof EquipeRoute
   '/la-place': typeof LaPlaceRoute
+  '/menu': typeof MenuRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,14 @@ export interface FileRoutesById {
   '/a-propos': typeof AProposRoute
   '/equipe': typeof EquipeRoute
   '/la-place': typeof LaPlaceRoute
+  '/menu': typeof MenuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/a-propos' | '/equipe' | '/la-place'
+  fullPaths: '/' | '/a-propos' | '/equipe' | '/la-place' | '/menu'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/a-propos' | '/equipe' | '/la-place'
-  id: '__root__' | '/' | '/a-propos' | '/equipe' | '/la-place'
+  to: '/' | '/a-propos' | '/equipe' | '/la-place' | '/menu'
+  id: '__root__' | '/' | '/a-propos' | '/equipe' | '/la-place' | '/menu'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +76,7 @@ export interface RootRouteChildren {
   AProposRoute: typeof AProposRoute
   EquipeRoute: typeof EquipeRoute
   LaPlaceRoute: typeof LaPlaceRoute
+  MenuRoute: typeof MenuRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LaPlaceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/menu': {
+      id: '/menu'
+      path: '/menu'
+      fullPath: '/menu'
+      preLoaderRoute: typeof MenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +124,7 @@ const rootRouteChildren: RootRouteChildren = {
   AProposRoute: AProposRoute,
   EquipeRoute: EquipeRoute,
   LaPlaceRoute: LaPlaceRoute,
+  MenuRoute: MenuRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

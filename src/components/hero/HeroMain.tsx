@@ -13,6 +13,8 @@ import type { CSSProperties, ReactNode } from 'react'
 import tacos from '#/assets/hero/tacos.png'
 import character from '#/assets/hero/character.png'
 import lime from '#/assets/illustration/lime.png'
+import { HeroBand } from './HeroBand'
+import type { Banner } from './HeroBand'
 import { SunMark } from './SunMark'
 
 /**
@@ -144,7 +146,12 @@ function WordLine({
   )
 }
 
-export function Hero() {
+/**
+ * Home hero: the DEUX 22 wordmark with the taco, luchador and limes, plus an
+ * optional moving band attached below. With a band, hero + band together fill
+ * the screen height the hero alone used to.
+ */
+export function HeroMain({ banner }: { banner?: Banner }) {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -156,7 +163,10 @@ export function Hero() {
       <section
         ref={ref}
         aria-label="Deux22"
-        className="@container relative w-full overflow-x-clip"
+        className={`@container relative w-full overflow-x-clip ${
+          // --band: the band's height (HeroBand: h-16, md:h-20)
+          banner ? '[--band:4rem] md:[--band:5rem]' : '[--band:0px]'
+        }`}
       >
         {/*
           The card. Everything is clipped to it.
@@ -169,15 +179,17 @@ export function Hero() {
         */}
         <div
           className={[
-            'bg-sun-gradient relative mx-auto flex h-svh flex-col overflow-hidden rounded-b-lg',
+            `bg-sun-gradient relative mx-auto flex flex-col overflow-hidden ${banner ? '' : 'rounded-b-lg'}`,
+            // screen height left for the card once the band is taken out
+            '[--vh:calc(100svh-var(--band))] h-[var(--vh)]',
             // one design px: scales with the width; past 1280px it keeps growing
             // (wordmark + taco together) as long as the card fits the screen height
-            '[--ul:min(100cqw/1280,max(1px,100svh/716))]',
+            '[--ul:min(100cqw/1280,max(1px,var(--vh)/716))]',
             // mobile spacing scale (390x844 frame)
-            '[--m:min(100cqw/390,100svh/844)]',
+            '[--m:min(100cqw/390,var(--vh)/844)]',
             // mobile wordmark: full width minus 16px margins on tall phones,
             // limited by height on short ones so the taco keeps its room
-            '[--ut:min((100cqw-32px)/517,(100svh-260px)/780)]',
+            '[--ut:min((100cqw-32px)/517,(var(--vh)-260px)/780)]',
             'hero:block hero:h-[calc(716*var(--ul))] hero:[--ut:var(--ul)]',
           ].join(' ')}
         >
@@ -310,6 +322,7 @@ export function Hero() {
             </div>
           </div>
         </div>
+        {banner && <HeroBand {...banner} />}
       </section>
     </MotionConfig>
   )

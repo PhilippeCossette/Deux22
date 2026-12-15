@@ -14,7 +14,7 @@ import character from '#/assets/hero/character.png'
 import lime from '#/assets/illustration/lime.png'
 import { FadeUp, WordReveal } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
-import { PageHeader } from '#/components/page/PageHeader'
+import { HeroSecondary } from '#/components/hero/HeroSecondary'
 import { PLACE_BODY, PLACE_LEAD } from '#/content/about'
 import { usePrefersReducedMotion } from '#/lib/use-prefers-reduced-motion'
 
@@ -59,7 +59,7 @@ function PlacePage() {
   return (
     <MotionConfig reducedMotion="user">
       <main>
-        <PageHeader title="La place" kicker="Quartier St-Roch, Québec" />
+        <HeroSecondary title="La place" subtitle="Quartier St-Roch, Québec" />
 
         <section className="mx-auto max-w-[1280px] px-4 py-24 sm:px-8 md:py-36">
           <WordReveal

@@ -252,6 +252,16 @@ export function RiseTitle({
                     className="text-trim-cap block pt-[0.04em] pb-[0.16em]"
                     initial={{ y: '110%' }}
                     animate={{ y: show ? '0%' : '110%' }}
+                    // Leaving (inside AnimatePresence): lift out the top
+                    exit={{
+                      y: '-110%',
+                      transition: {
+                        duration: 0.35,
+                        // accelerate away (the entrance decelerates in)
+                        ease: [0.5, 0, 0.75, 0],
+                        delay: i * 0.02,
+                      },
+                    }}
                     transition={{
                       duration: 0.9,
                       ease: EASE,
