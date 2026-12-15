@@ -170,7 +170,9 @@ export function Hero() {
         <div
           className={[
             'bg-sun-gradient relative mx-auto flex h-svh flex-col overflow-hidden rounded-b-lg',
-            '[--ul:calc(min(100cqw,1280px)/1280)]',
+            // one design px: scales with the width; past 1280px it keeps growing
+            // (wordmark + taco together) as long as the card fits the screen height
+            '[--ul:min(100cqw/1280,max(1px,100svh/716))]',
             // mobile spacing scale (390x844 frame)
             '[--m:min(100cqw/390,100svh/844)]',
             // mobile wordmark: full width minus 16px margins on tall phones,
@@ -186,8 +188,8 @@ export function Hero() {
               'relative shrink-0 [--u:var(--ut)]',
               'h-[calc(580*var(--u))]',
               'mt-[calc(100*var(--m)-235*var(--u))] ml-[calc((100%-517*var(--u))/2-54*var(--u))]',
-              // centred 1280px content column
-              'hero:absolute hero:inset-0 hero:mx-auto hero:my-0 hero:h-full hero:max-w-[1280px]',
+              // centred content column, 1280 design px wide
+              'hero:absolute hero:inset-0 hero:mx-auto hero:my-0 hero:h-full hero:max-w-[calc(1280*var(--ul))]',
             ].join(' ')}
           >
             {/* DEUX 22 wordmark: set --cap to the brand font's cap-height ratio */}

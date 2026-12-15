@@ -14,9 +14,15 @@ import { usePrefersReducedMotion } from '#/lib/use-prefers-reduced-motion'
 import { ArrowUpRight } from 'lucide-react'
 import type { MotionValue, Variants } from 'motion/react'
 
-import tacos from '#/assets/hero/tacos.png'
-import character from '#/assets/hero/character.png'
-import lime from '#/assets/illustration/lime.png'
+// First Version I will decide
+import tacos from '#/assets/linksection/tacos.png'
+import character from '#/assets/linksection/shop.png'
+import drink from '#/assets/linksection/drink.png'
+
+// Second Version I will decide
+// import tacos from '#/assets/linksection/tacos2.jpg'
+// import character from '#/assets/linksection/shop2.jpg'
+// import drink from '#/assets/linksection/drink2.jpg'
 
 type Pillar = {
   word: string
@@ -36,7 +42,7 @@ const PILLARS: Array<Pillar> = [
     href: '#bar',
     tagline: 'Mezcal, cocktails & bières locales',
     fill: 'bg-sun-300',
-    sticker: lime,
+    sticker: drink,
     stickerClass: 'w-56 -rotate-12',
   },
   {
@@ -187,10 +193,7 @@ function PillarRow({
         <div className="relative mx-auto flex max-w-[1280px] flex-col gap-3 px-4 py-5 sm:px-8 sm:py-6 md:flex-row md:items-center md:gap-8">
           {/* Index + tagline */}
           <div className="flex items-baseline justify-between gap-4 md:w-48 md:shrink-0 md:flex-col md:items-start md:gap-2">
-            <span className="text-sm font-medium tabular-nums opacity-60">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-            <span className="text-right text-sm leading-snug opacity-80 md:text-left md:text-base">
+            <span className="text-right text-sm leading-snug opacity-80 md:text-left md:text-lg">
               {pillar.tagline}
             </span>
           </div>
@@ -198,7 +201,7 @@ function PillarRow({
           {/* The word */}
           <motion.span
             style={{ x }}
-            className="font-display block min-w-0 flex-1 text-[min(19vw,13.5rem)] leading-[0.8] font-black uppercase"
+            className="font-display block min-w-0 flex-1 text-[min(19vw,13.5rem)] leading-[0.8] xl:text-[10.5rem] font-black uppercase"
           >
             <span className="sr-only">{pillar.word}</span>
             <RollingWord word={pillar.word} offset={index * 3} />
@@ -207,7 +210,7 @@ function PillarRow({
           {/* Arrow */}
           <motion.span
             aria-hidden="true"
-            className="border-current/30 absolute top-5 right-4 hidden size-14 items-center justify-center rounded-full border sm:right-8 md:static md:flex md:size-20"
+            className="border-current/30 absolute top-5 right-4 hidden size-14 items-center justify-center rounded-full border sm:right-8 md:static md:flex md:size-20 xl:size-16 "
             variants={{
               hidden: { rotate: 45, scale: 0.6, opacity: 0 },
               visible: { rotate: 45, scale: 0.85, opacity: 1 },
@@ -264,7 +267,7 @@ export function Pillars() {
         {/* Intro: max 1280px */}
         <div className="mx-auto flex max-w-[1280px] px-4 pb-10 sm:px-8 md:justify-end md:pb-14">
           <motion.p
-            className="max-w-sm text-lg leading-snug md:text-right"
+            className="max-w-md text-xl md:text-2xl leading-snug md:text-right"
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 0.8, y: 0 }}
             viewport={{ once: true }}
