@@ -2,9 +2,9 @@ import { Link } from '@tanstack/react-router'
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 
-import tacos from '#/assets/linksection/tacos2.jpg'
-import drink from '#/assets/linksection/drink2.jpg'
-import shop from '#/assets/linksection/shop2.jpg'
+import tacos from '#/assets/linksection/luchadors-sharing-tacos.jpg'
+import drink from '#/assets/linksection/luchador-serving-beer.jpg'
+import shop from '#/assets/linksection/tshirts-on-brick-wall.jpg'
 import { EASE } from '#/components/motion/primitives'
 
 export type PageKey = 'concept' | 'equipe' | 'place'

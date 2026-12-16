@@ -1,4 +1,5 @@
 import type { Banner } from '#/components/hero/HeroBand'
+import { NAV_CTA } from '#/content/nav'
 
 /*
  * Moving bands under the heroes. Each page passes one to its hero with
@@ -8,6 +9,5 @@ import type { Banner } from '#/components/hero/HeroBand'
 
 export const HOME_BANNER: Banner = {
   items: ['Bar', 'Bouffe', 'Boutique', 'St-Roch, Québec', 'Depuis 2015'],
-  // Placeholder link until reservations are set up
-  action: { label: 'Réserver', href: '#reserver' },
+  action: NAV_CTA,
 }

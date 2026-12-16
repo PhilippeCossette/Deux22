@@ -1,13 +1,14 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { MotionConfig, motion } from 'motion/react'
 
-import drink from '#/assets/linksection/drink2.jpg'
-import shop from '#/assets/linksection/shop2.jpg'
-import tacos from '#/assets/linksection/tacos2.jpg'
+import drink from '#/assets/linksection/luchador-serving-beer.jpg'
+import shop from '#/assets/linksection/tshirts-on-brick-wall.jpg'
+import tacos from '#/assets/linksection/luchadors-sharing-tacos.jpg'
 import { EASE, FadeUp, WordReveal } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
 import { HeroSecondary } from '#/components/hero/HeroSecondary'
 import { Flow } from '#/components/motion/Flow'
+import { ContactSection } from '#/components/contact/ContactSection'
 import { PLACE_BODY, PLACE_LEAD } from '#/content/about'
 
 export const Route = createFileRoute('/la-place')({
@@ -72,6 +73,7 @@ function PlacePage() {
             <ExploreLinks exclude="place" />
           </section>
         </Flow>
+        <ContactSection aside="map" />
       </main>
     </MotionConfig>
   )

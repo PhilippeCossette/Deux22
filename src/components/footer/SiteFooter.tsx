@@ -4,12 +4,13 @@ import { useLenis } from 'lenis/react'
 import { ArrowUp, ArrowUpRight, MapPin } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import character2 from '#/assets/hero/character2.png'
+import luchadorLying from '#/assets/hero/luchador-lying.png'
 import { EASE } from '#/components/motion/primitives'
 import { FOOTER_INVITE, FOOTER_PLACE, FOOTER_SOCIALS } from '#/content/footer'
 import {
   NAV_CTA,
   NAV_DIRECTIONS,
+  NAV_ABOUT,
   NAV_LINKS,
   NAV_MENU_CARTES,
 } from '#/content/nav'
@@ -50,6 +51,8 @@ export function SiteFooter() {
             <div className="flex shrink-0 flex-wrap items-center gap-3">
               <a
                 href={NAV_CTA.href}
+                target="_blank"
+                rel="noreferrer"
                 className="group bg-chili text-ink hover:bg-cream inline-flex h-12 items-center gap-1.5 rounded-full px-6 font-bold transition-colors duration-300"
               >
                 {NAV_CTA.label}
@@ -76,9 +79,14 @@ export function SiteFooter() {
           {/* Links */}
           <div className="border-cream/15 mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t pt-10 md:mt-24 md:grid-cols-4">
             <Column title="Explorer">
-              {NAV_LINKS.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className={LINK}>
+              {/* the top links without a sub-list, then the À propos pages */}
+              {[...NAV_LINKS.filter((l) => !l.sub), ...NAV_ABOUT].map((l) => (
+                <li key={l.label}>
+                  <Link
+                    to={l.to}
+                    search={'filtre' in l ? { filtre: l.filtre } : undefined}
+                    className={LINK}
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -86,7 +94,7 @@ export function SiteFooter() {
             </Column>
             <Column title="Le menu">
               {NAV_MENU_CARTES.map((c) => (
-                <li key={c.carte}>
+                <li key={c.label}>
                   <Link to="/menu" search={{ carte: c.carte }} className={LINK}>
                     {c.label}
                   </Link>
@@ -196,7 +204,7 @@ export function SiteFooter() {
  */
 const LYING = { width: 1.2, x: 1.95, y: 0.02 }
 
-// Where the drawing is inside character2.png, and the PNG's size
+// Where the drawing is inside luchador-lying.png, and the PNG's size
 const CROP = { x: 64, y: 459, bottom: 827, w: 1098, imgW: 1202 }
 // Top of the capitals, in em of the wordmark
 const CAP_TOP = 0.05
@@ -210,7 +218,7 @@ function Lying() {
   const s = LYING.width / CROP.w // em per PNG pixel
   return (
     <motion.img
-      src={character2}
+      src={luchadorLying}
       alt=""
       aria-hidden="true"
       draggable={false}

@@ -10,9 +10,9 @@ import { usePrefersReducedMotion } from '#/lib/use-prefers-reduced-motion'
 import type { MotionValue } from 'motion/react'
 import type { CSSProperties, ReactNode } from 'react'
 
-import tacos from '#/assets/hero/tacos.png'
-import character from '#/assets/hero/character.png'
-import lime from '#/assets/illustration/lime.png'
+import tacos from '#/assets/hero/taco-in-hand.png'
+import luchadorFlying from '#/assets/hero/luchador-flying.png'
+import lime from '#/assets/illustration/lime-wedge.png'
 import { HeroBand } from './HeroBand'
 import type { Banner } from './HeroBand'
 import { SunMark } from './SunMark'
@@ -288,7 +288,7 @@ export function HeroMain({ banner }: { banner?: Banner }) {
                 }}
               >
                 <img
-                  src={character}
+                  src={luchadorFlying}
                   alt=""
                   draggable={false}
                   className="w-full select-none"

@@ -12,7 +12,6 @@ import appCss from '../styles.css?url'
 import { SmoothScroll } from '#/components/SmoothScroll'
 import { SiteNav } from '#/components/nav/SiteNav'
 import { SiteFooter } from '#/components/footer/SiteFooter'
-import { ContactSection } from '#/components/contact/ContactSection'
 
 import type { QueryClient } from '@tanstack/react-query'
 
@@ -55,7 +54,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <SmoothScroll>
           <SiteNav />
           {children}
-          <ContactSection />
           <SiteFooter />
         </SmoothScroll>
         <TanStackDevtools

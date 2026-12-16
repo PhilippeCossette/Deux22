@@ -9,8 +9,12 @@ export const FOOTER_PLACE = [
   `${ADDRESS.city} ${ADDRESS.postal}`,
 ]
 
-// TODO: put the real profile URLs
+// Also the gallery's "Regarde sur nos réseaux" buttons
 export const FOOTER_SOCIALS = [
-  { label: 'Instagram', href: '#' },
-  { label: 'Facebook', href: '#' },
+  {
+    label: 'Instagram',
+    handle: '@deux.22',
+    href: 'https://instagram.com/deux.22',
+  },
+  { label: 'Facebook', handle: 'Deux22', href: 'https://facebook.com/deux22' },
 ]

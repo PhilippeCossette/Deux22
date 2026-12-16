@@ -3,9 +3,9 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowLeft } from 'lucide-react'
 import type { CSSProperties } from 'react'
 
-import characterDrinking from '#/assets/hero/character-drinking.png'
-import characterEating from '#/assets/hero/character-eating.png'
-import character3 from '#/assets/hero/character3.png'
+import luchadorDrinking from '#/assets/hero/luchador-drinking.png'
+import luchadorEating from '#/assets/hero/luchador-eating.png'
+import luchadorArmsUp from '#/assets/hero/luchador-arms-up.png'
 import { EASE, RiseTitle } from '#/components/motion/primitives'
 import { HeroBand } from './HeroBand'
 import type { Banner } from './HeroBand'
@@ -37,14 +37,14 @@ export type HeroFigure = {
 export const FIGURES = {
   /** Sitting with a cocktail */
   drinking: {
-    src: characterDrinking,
+    src: luchadorDrinking,
     crop: { x: 277, y: 349, w: 737, h: 664, imgW: 1202 },
     width: 1.25,
     x: 0.1,
   },
   /** Sitting with a taco */
   eating: {
-    src: characterEating,
+    src: luchadorEating,
     crop: { x: 327, y: 371, w: 562, h: 618, imgW: 1201 },
     width: 0.95,
     x: 0.1,
@@ -80,7 +80,7 @@ export type HeroPeek = {
 export const PEEKS = {
   /** Arms up, legs cut off by the bottom of the hero */
   luchador: {
-    src: character3,
+    src: luchadorArmsUp,
     aspect: 429 / 999,
     height: 0.82,
     hide: -0.35,

@@ -1,3 +1,5 @@
+import { Link, linkOptions } from '@tanstack/react-router'
+import type { LinkOptions } from '@tanstack/react-router'
 import {
   AnimatePresence,
   MotionConfig,
@@ -15,18 +17,18 @@ import { ArrowUpRight } from 'lucide-react'
 import type { MotionValue, Variants } from 'motion/react'
 
 // First Version I will decide
-import tacos from '#/assets/linksection/tacos.png'
-import character from '#/assets/linksection/shop.png'
-import drink from '#/assets/linksection/drink.png'
+import tacos from '#/assets/linksection/tostada-cutout.png'
+import character from '#/assets/linksection/navy-tshirt-cutout.png'
+import drink from '#/assets/linksection/red-cocktail-cutout.png'
 
 // Second Version I will decide
-// import tacos from '#/assets/linksection/tacos2.jpg'
-// import character from '#/assets/linksection/shop2.jpg'
-// import drink from '#/assets/linksection/drink2.jpg'
+// import tacos from '#/assets/linksection/luchadors-sharing-tacos.jpg'
+// import character from '#/assets/linksection/tshirts-on-brick-wall.jpg'
+// import drink from '#/assets/linksection/luchador-serving-beer.jpg'
 
 type Pillar = {
   word: string
-  href: string
+  link: LinkOptions
   tagline: string
   /** Row fill on hover */
   fill: string
@@ -39,7 +41,7 @@ type Pillar = {
 const PILLARS: Array<Pillar> = [
   {
     word: 'Bar',
-    href: '/menu?carte=bar',
+    link: linkOptions({ to: '/menu', search: { carte: 'bar' } }),
     tagline: 'Mezcal, cocktails & bières locales',
     fill: 'bg-sun-300',
     sticker: drink,
@@ -47,7 +49,7 @@ const PILLARS: Array<Pillar> = [
   },
   {
     word: 'Bouffe',
-    href: '/menu?carte=bouffe',
+    link: linkOptions({ to: '/menu', search: { carte: 'bouffe' } }),
     tagline: 'Tacos, ceviche & cuisine de rue',
     fill: 'bg-chili',
     sticker: tacos,
@@ -55,7 +57,8 @@ const PILLARS: Array<Pillar> = [
   },
   {
     word: 'Boutique',
-    href: '#boutique',
+    // the shop is the gallery's Boutique filter for now
+    link: linkOptions({ to: '/galerie', search: { filtre: 'boutique' } }),
     tagline: 'Sauces, merch & épicerie',
     fill: 'bg-luchador',
     sticker: character,
@@ -174,8 +177,8 @@ function PillarRow({
       onHoverStart={() => onHover(index)}
       onHoverEnd={() => onHover(null)}
     >
-      <a
-        href={pillar.href}
+      <Link
+        {...pillar.link}
         className="group text-ink relative block overflow-hidden outline-none"
       >
         {/* Colour fill wiping up from the bottom, full screen width */}
@@ -224,7 +227,7 @@ function PillarRow({
             <ArrowUpRight className="size-1/2" strokeWidth={1.75} />
           </motion.span>
         </div>
-      </a>
+      </Link>
     </motion.li>
   )
 }

@@ -21,19 +21,21 @@ import {
   NAV_CTA,
   NAV_DIRECTIONS,
   NAV_LINKS,
-  NAV_MENU_CARTES,
+  isCurrent,
+  isSubCurrent,
 } from '#/content/nav'
+import type { NavLink, NavSubLink } from '#/content/nav'
 
 /**
  * Fixed site nav.
  * - Transparent over the top of the page; once scrolled it becomes a
  *   floating blurred pill. Hides while scrolling down, comes back up.
  * - From lg: links with a pill that slides to the hovered (or current)
- *   link; "Le menu" opens a dropdown with the two cartes. Réserver on the
- *   right.
+ *   link; "Le menu" and "À propos" open a dropdown of their pages.
+ *   Réserver on the right.
  * - Below lg: a button that morphs into an ×, opening a full-screen menu
- *   that grows out of the button as a circle. "Le menu" swaps the list
- *   for the two cartes in place.
+ *   that grows out of the button as a circle. "Le menu" and "À propos"
+ *   swap the list for their pages in place.
  *
  * It publishes its visible height as `--nav-h` on <html>, so sticky bars
  * (the menu's category tabs) can sit under it.
@@ -44,6 +46,9 @@ export function SiteNav() {
   const [scrolled, setScrolled] = useState(false)
   const { scrollY } = useScroll()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const filtre = useRouterState({
+    select: (s) => (s.location.search as { filtre?: string }).filtre,
+  })
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
@@ -83,11 +88,13 @@ export function SiteNav() {
                 : 'bg-transparent'
             }`}
           >
-            <DesktopLinks pathname={pathname} />
+            <DesktopLinks pathname={pathname} filtre={filtre} />
 
             <div className="pointer-events-auto ml-auto flex items-center gap-2">
               <a
                 href={NAV_CTA.href}
+                target="_blank"
+                rel="noreferrer"
                 className="group bg-ink text-cream hover:bg-chili hover:text-ink focus-visible:bg-chili focus-visible:text-ink hidden items-center gap-1.5 rounded-full px-5 py-3 text-sm font-bold transition-colors duration-300 sm:inline-flex"
               >
                 {NAV_CTA.label}
@@ -113,13 +120,18 @@ export function SiteNav() {
 /* Desktop links with a sliding pill, "Le menu" opens a dropdown       */
 /* ------------------------------------------------------------------ */
 
-function DesktopLinks({ pathname }: { pathname: string }) {
+function DesktopLinks({
+  pathname,
+  filtre,
+}: {
+  pathname: string
+  filtre: string | undefined
+}) {
   const [hovered, setHovered] = useState<string | null>(null)
-  const [drop, setDrop] = useState(false)
-  // '/' only on the home page itself; the others also cover sub-paths
-  const current = NAV_LINKS.find((l) =>
-    l.to === '/' ? pathname === '/' : pathname.startsWith(l.to),
-  )?.to
+  // which link's dropdown is open
+  const [drop, setDrop] = useState<string | null>(null)
+  // links are told apart by label (two of them go to /galerie)
+  const current = NAV_LINKS.find((l) => isCurrent(l, pathname, filtre))?.label
   const lit = hovered ?? current
 
   return (
@@ -129,42 +141,43 @@ function DesktopLinks({ pathname }: { pathname: string }) {
         onMouseLeave={() => setHovered(null)}
       >
         {NAV_LINKS.map((l) => {
-          const hasDrop = l.to === '/menu'
+          const sub = l.sub
+          const isOpen = drop === l.label
+          const close = () => setDrop(null)
           return (
             <li
-              key={l.to}
+              key={l.label}
               className="relative"
-              onMouseEnter={hasDrop ? () => setDrop(true) : undefined}
-              onMouseLeave={hasDrop ? () => setDrop(false) : undefined}
-              onFocus={hasDrop ? () => setDrop(true) : undefined}
+              onMouseEnter={sub ? () => setDrop(l.label) : undefined}
+              onMouseLeave={sub ? close : undefined}
+              onFocus={sub ? () => setDrop(l.label) : undefined}
               onBlur={
-                hasDrop
+                sub
                   ? (e) => {
-                      if (!e.currentTarget.contains(e.relatedTarget))
-                        setDrop(false)
+                      if (!e.currentTarget.contains(e.relatedTarget)) close()
                     }
                   : undefined
               }
-              onKeyDown={
-                hasDrop
-                  ? (e) => e.key === 'Escape' && setDrop(false)
-                  : undefined
-              }
+              onKeyDown={sub ? (e) => e.key === 'Escape' && close() : undefined}
             >
               <Link
                 to={l.to}
-                onMouseEnter={() => setHovered(l.to)}
-                onFocus={() => setHovered(l.to)}
+                search={l.filtre ? { filtre: l.filtre } : undefined}
+                // the router's own "active" must match the filter too, or
+                // Galerie would count as current on La boutique
+                activeOptions={{ exact: true, includeSearch: true }}
+                onMouseEnter={() => setHovered(l.label)}
+                onFocus={() => setHovered(l.label)}
                 onBlur={() => setHovered(null)}
-                onClick={() => setDrop(false)}
-                aria-current={current === l.to ? 'page' : undefined}
-                aria-haspopup={hasDrop ? 'true' : undefined}
-                aria-expanded={hasDrop ? drop : undefined}
+                onClick={close}
+                aria-current={current === l.label ? 'page' : undefined}
+                aria-haspopup={sub ? 'true' : undefined}
+                aria-expanded={sub ? isOpen : undefined}
                 className={`relative flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold transition-colors duration-300 outline-none xl:px-5 ${
-                  lit === l.to ? 'text-cream' : 'text-ink'
+                  lit === l.label ? 'text-cream' : 'text-ink'
                 }`}
               >
-                {lit === l.to && (
+                {lit === l.label && (
                   <motion.span
                     layoutId="nav-pill"
                     className="bg-ink absolute inset-0 rounded-full"
@@ -172,19 +185,19 @@ function DesktopLinks({ pathname }: { pathname: string }) {
                   />
                 )}
                 <span className="relative">{l.label}</span>
-                {hasDrop && (
+                {sub && (
                   <ChevronDown
                     aria-hidden="true"
                     className={`relative -mr-1 size-3.5 transition-transform duration-300 ${
-                      drop ? 'rotate-180' : ''
+                      isOpen ? 'rotate-180' : ''
                     }`}
                   />
                 )}
               </Link>
 
-              {hasDrop && (
+              {sub && (
                 <AnimatePresence>
-                  {drop && <MenuDropdown onPick={() => setDrop(false)} />}
+                  {isOpen && <Dropdown items={sub} onPick={close} />}
                 </AnimatePresence>
               )}
             </li>
@@ -195,48 +208,99 @@ function DesktopLinks({ pathname }: { pathname: string }) {
   )
 }
 
-function MenuDropdown({ onPick }: { onPick: () => void }) {
+/** A link to a sub-page (for /menu, with the carte to open). */
+function SubLink({
+  item,
+  className,
+  onClick,
+  children,
+}: {
+  item: NavSubLink
+  className: string
+  onClick: () => void
+  children: ReactNode
+}) {
+  return item.carte ? (
+    <Link
+      to="/menu"
+      search={{ carte: item.carte }}
+      onClick={onClick}
+      className={className}
+    >
+      {children}
+    </Link>
+  ) : (
+    <Link to={item.to} onClick={onClick} className={className}>
+      {children}
+    </Link>
+  )
+}
+
+/**
+ * Desktop dropdown: a black panel under the link with one colour card per
+ * page. The cards come in one after the other; on hover a cream disc grows
+ * out of the arrow and fills the card, the title nudges right and the
+ * arrow flies off and comes back.
+ */
+function Dropdown({
+  items,
+  onPick,
+}: {
+  items: Array<NavSubLink>
+  onPick: () => void
+}) {
   return (
     // pt-3 is an invisible bridge so the pointer can travel down to it
     <div className="absolute top-full left-0 pt-3">
       <motion.ul
-        className="bg-cream w-80 origin-top-left rounded-3xl p-2 shadow-[0_18px_50px_-15px_rgb(0_0_0/0.45)]"
-        initial={{ opacity: 0, y: -8, scale: 0.96 }}
+        className="bg-ink flex origin-top-left gap-2.5 rounded-[1.75rem] p-3 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.6)]"
+        initial={{ opacity: 0, y: -10, scale: 0.94 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{
           opacity: 0,
-          y: -6,
-          scale: 0.97,
+          y: -8,
+          scale: 0.96,
           transition: { duration: 0.15 },
         }}
-        transition={{ duration: 0.3, ease: EASE }}
+        transition={{ type: 'spring', stiffness: 420, damping: 30 }}
       >
-        {NAV_MENU_CARTES.map((c, i) => (
+        {items.map((c, i) => (
           <motion.li
-            key={c.carte}
-            initial={{ opacity: 0, y: 6 }}
+            key={c.label}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3, ease: EASE, delay: 0.05 + i * 0.05 }}
+            transition={{ duration: 0.4, ease: EASE, delay: 0.04 + i * 0.05 }}
           >
-            <Link
-              to="/menu"
-              search={{ carte: c.carte }}
+            <SubLink
+              item={c}
               onClick={onPick}
-              className="group hover:bg-ink focus-visible:bg-ink flex items-center justify-between gap-4 rounded-2xl px-4 py-3 transition-colors duration-300 outline-none"
+              className={`group text-ink focus-visible:ring-cream relative isolate flex h-40 w-52 flex-col justify-between overflow-hidden rounded-[1.25rem] p-4 outline-none focus-visible:ring-2 ${c.fill}`}
             >
-              <span>
-                <span className="font-display text-ink group-hover:text-sun-300 group-focus-visible:text-sun-300 block text-2xl leading-none uppercase transition-colors duration-300">
-                  {c.label}
-                </span>
-                <span className="text-ink/60 group-hover:text-cream/70 group-focus-visible:text-cream/70 mt-1 block text-xs font-medium transition-colors duration-300">
+              {/* cream disc, centred on the arrow, grows to fill the card */}
+              <span
+                aria-hidden="true"
+                className="bg-cream absolute top-8 right-8 -z-10 size-[30rem] translate-x-1/2 -translate-y-1/2 scale-0 rounded-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-100 group-focus-visible:scale-100"
+              />
+              <span className="flex items-start justify-between gap-3">
+                <span className="text-ink/70 text-xs leading-snug font-medium text-balance">
                   {c.blurb}
                 </span>
+                <span className="bg-ink text-cream relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full">
+                  {/* the arrow flies out top-right and a twin comes in */}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-300 group-hover:translate-x-5 group-hover:-translate-y-5 group-focus-visible:translate-x-5 group-focus-visible:-translate-y-5"
+                  />
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="absolute size-4 -translate-x-5 translate-y-5 transition-transform delay-100 duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0"
+                  />
+                </span>
               </span>
-              <ArrowRight
-                aria-hidden="true"
-                className="text-ink group-hover:text-cream group-focus-visible:text-cream size-4 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
-              />
-            </Link>
+              <span className="block text-2xl leading-tight font-bold tracking-tight transition-[translate] duration-300 group-hover:translate-x-1 group-focus-visible:translate-x-1">
+                {c.label}
+              </span>
+            </SubLink>
           </motion.li>
         ))}
       </motion.ul>
@@ -288,18 +352,27 @@ function MenuButton({
 const ORIGIN = 'calc(100% - 2.6rem) 2.6rem'
 
 const BIG =
-  'font-display text-ink hover:text-cream inline-block text-[min(15vw,6.5rem)] leading-[1.02] uppercase transition-colors'
+  'font-display hover:text-cream inline-block text-[min(15vw,6.5rem)] leading-[1.02] uppercase transition-colors'
+
+const SUB_BACK =
+  'text-ink/80 hover:text-cream inline-flex items-center gap-2 py-2 text-sm font-bold tracking-wide uppercase transition-colors'
+const SUB_BLURB = 'text-ink/70 mt-1 mb-3 block text-sm font-medium'
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
   const lenis = useLenis()
-  const [sub, setSub] = useState(false)
+  // the link whose pages are shown instead of the main list
+  const [sub, setSub] = useState<NavLink | null>(null)
   // the first list waits for the circle to open; later swaps don't
   const [swapped, setSwapped] = useState(false)
-  const { pathname, carte } = useRouterState({
-    select: (s) => ({
-      pathname: s.location.pathname,
-      carte: (s.location.search as { carte?: string }).carte ?? 'bouffe',
-    }),
+  const { pathname, carte, filtre } = useRouterState({
+    select: (s) => {
+      const search = s.location.search as { carte?: string; filtre?: string }
+      return {
+        pathname: s.location.pathname,
+        carte: search.carte,
+        filtre: search.filtre,
+      }
+    },
   })
 
   // Lock the page while open; Esc closes
@@ -335,65 +408,81 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
         aria-label="Navigation principale"
         className="relative flex flex-1 flex-col justify-center px-5 pt-24 pb-10 sm:px-8"
       >
-        {/* Both lists share one grid cell: switching to the cartes swaps
-            the words in place, so nothing below moves. */}
+        {/* All the lists share one grid cell: opening a sub-list swaps the
+            words in place, so nothing below moves. */}
         <div className="grid *:[grid-area:1/1]">
-          {/* invisible copy of the main list: keeps the cell its height
-              while the shorter cartes list shows */}
+          {/* invisible copies of every list: the cell keeps the height of
+              the tallest one, whichever is showing */}
           <ul aria-hidden="true" className="invisible space-y-1">
-            {NAV_LINKS.map((l) => l.label).map((label) => (
-              <li key={label} className="-mt-[0.3em] pt-[0.3em]">
-                <span className={BIG}>{label}</span>
+            {NAV_LINKS.map((l) => (
+              <li key={l.label} className="-mt-[0.3em] pt-[0.3em]">
+                <span className={BIG}>{l.label}</span>
               </li>
             ))}
           </ul>
+          {NAV_LINKS.filter((l) => l.sub).map((l) => (
+            <ul key={l.to} aria-hidden="true" className="invisible space-y-1">
+              <li className="-mt-[0.3em] pt-[0.3em]">
+                <span className={SUB_BACK}>{l.label}</span>
+              </li>
+              {l.sub?.map((c) => (
+                <li
+                  key={c.label}
+                  className="-mt-[0.3em] overflow-hidden pt-[0.3em]"
+                >
+                  <span className={BIG}>{c.label}</span>
+                  <span className={SUB_BLURB}>{c.blurb}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+
           <AnimatePresence initial={false}>
-            {sub ? (
-              <ul key="cartes" className="space-y-1 self-start">
+            {sub?.sub ? (
+              <ul key={sub.to} className="space-y-1 self-start">
                 <MaskLine i={0} delay={0.15}>
                   <button
                     type="button"
-                    onClick={() => setSub(false)}
-                    className="text-ink/80 hover:text-cream inline-flex items-center gap-2 py-2 text-sm font-bold tracking-wide uppercase transition-colors"
+                    onClick={() => setSub(null)}
+                    className={SUB_BACK}
                   >
                     <ArrowLeft aria-hidden="true" className="size-4" />
-                    Le menu
+                    {sub.label}
                   </button>
                 </MaskLine>
-                {NAV_MENU_CARTES.map((c, i) => (
-                  <MaskLine key={c.carte} i={i + 1} delay={0.15}>
-                    <Link
-                      to="/menu"
-                      search={{ carte: c.carte }}
+                {sub.sub.map((c, i) => (
+                  <MaskLine key={c.label} i={i + 1} delay={0.15}>
+                    <SubLink
+                      item={c}
                       onClick={onClose}
                       className={`${BIG} ${
-                        pathname === '/menu' && carte === c.carte
+                        isSubCurrent(c, pathname, carte)
                           ? 'text-cream'
-                          : ''
+                          : 'text-ink'
                       }`}
                     >
                       {c.label}
-                    </Link>
-                    <span className="text-ink/70 mt-1 mb-3 block text-sm font-medium">
-                      {c.blurb}
-                    </span>
+                    </SubLink>
+                    <span className={SUB_BLURB}>{c.blurb}</span>
                   </MaskLine>
                 ))}
               </ul>
             ) : (
               <ul key="main" className="space-y-1 self-start">
                 {NAV_LINKS.map((l, i) => (
-                  <MaskLine key={l.to} i={i} delay={swapped ? 0.15 : 0.3}>
-                    {l.to === '/menu' ? (
+                  <MaskLine key={l.label} i={i} delay={swapped ? 0.15 : 0.3}>
+                    {l.sub ? (
                       <button
                         type="button"
                         onClick={() => {
                           setSwapped(true)
-                          setSub(true)
+                          setSub(l)
                         }}
                         aria-expanded={false}
                         className={`${BIG} group inline-flex items-center gap-[0.15em] ${
-                          pathname === '/menu' ? 'text-cream' : ''
+                          isCurrent(l, pathname, filtre)
+                            ? 'text-cream'
+                            : 'text-ink'
                         }`}
                       >
                         {l.label}
@@ -406,10 +495,13 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                     ) : (
                       <Link
                         to={l.to}
+                        search={l.filtre ? { filtre: l.filtre } : undefined}
                         onClick={onClose}
-                        // current page in cream (the router sets data-status)
-                        className={`${BIG} data-[status=active]:text-cream`}
-                        activeOptions={{ exact: true, includeSearch: false }}
+                        className={`${BIG} ${
+                          isCurrent(l, pathname, filtre)
+                            ? 'text-cream'
+                            : 'text-ink'
+                        }`}
                       >
                         {l.label}
                       </Link>
@@ -430,6 +522,8 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
         >
           <a
             href={NAV_CTA.href}
+            target="_blank"
+            rel="noreferrer"
             onClick={onClose}
             className="bg-ink text-cream inline-flex h-14 items-center gap-1.5 rounded-full px-6 text-base font-bold"
           >

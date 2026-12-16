@@ -3,15 +3,16 @@ import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import type { ReactNode } from 'react'
 
 import { EASE, FadeUp } from '#/components/motion/primitives'
+import { HoursCard } from '#/components/contact/HoursCard'
 import { PlaceMap } from '#/components/place/PlaceMap'
 import { ADDRESS, DIRECTIONS_URL, EMAIL, PHONE } from '#/content/location'
 
 /**
- * "Passe nous voir": the last section of every page, right above the
- * footer. The contact rows (address, phone, email) on the left, the map
- * on the right (under them on phones).
+ * "Passe nous voir": the last section of the home page and La place, right
+ * above the footer. The contact rows (address, phone, email) on the left;
+ * on the right (under them on phones) the opening hours or the map.
  */
-export function ContactSection() {
+export function ContactSection({ aside }: { aside: 'hours' | 'map' }) {
   return (
     <MotionConfig reducedMotion="user">
       <section
@@ -71,7 +72,11 @@ export function ContactSection() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8, ease: EASE }}
           >
-            <PlaceMap className="h-[24rem] md:h-full md:min-h-[34rem]" />
+            {aside === 'hours' ? (
+              <HoursCard className="h-full md:min-h-[34rem]" />
+            ) : (
+              <PlaceMap className="h-[24rem] md:h-full md:min-h-[34rem]" />
+            )}
           </motion.div>
         </div>
       </section>

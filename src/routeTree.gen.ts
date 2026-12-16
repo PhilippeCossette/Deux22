@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as EquipeRouteImport } from './routes/equipe'
+import { Route as GalerieRouteImport } from './routes/galerie'
 import { Route as LaPlaceRouteImport } from './routes/la-place'
 import { Route as MenuRouteImport } from './routes/menu'
 
@@ -30,6 +31,11 @@ const EquipeRoute = EquipeRouteImport.update({
   path: '/equipe',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalerieRoute = GalerieRouteImport.update({
+  id: '/galerie',
+  path: '/galerie',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LaPlaceRoute = LaPlaceRouteImport.update({
   id: '/la-place',
   path: '/la-place',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/equipe': typeof EquipeRoute
+  '/galerie': typeof GalerieRoute
   '/la-place': typeof LaPlaceRoute
   '/menu': typeof MenuRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/equipe': typeof EquipeRoute
+  '/galerie': typeof GalerieRoute
   '/la-place': typeof LaPlaceRoute
   '/menu': typeof MenuRoute
 }
@@ -60,21 +68,30 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/equipe': typeof EquipeRoute
+  '/galerie': typeof GalerieRoute
   '/la-place': typeof LaPlaceRoute
   '/menu': typeof MenuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/a-propos' | '/equipe' | '/la-place' | '/menu'
+  fullPaths: '/' | '/a-propos' | '/equipe' | '/galerie' | '/la-place' | '/menu'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/a-propos' | '/equipe' | '/la-place' | '/menu'
-  id: '__root__' | '/' | '/a-propos' | '/equipe' | '/la-place' | '/menu'
+  to: '/' | '/a-propos' | '/equipe' | '/galerie' | '/la-place' | '/menu'
+  id:
+    | '__root__'
+    | '/'
+    | '/a-propos'
+    | '/equipe'
+    | '/galerie'
+    | '/la-place'
+    | '/menu'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
   EquipeRoute: typeof EquipeRoute
+  GalerieRoute: typeof GalerieRoute
   LaPlaceRoute: typeof LaPlaceRoute
   MenuRoute: typeof MenuRoute
 }
@@ -102,6 +119,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EquipeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/galerie': {
+      id: '/galerie'
+      path: '/galerie'
+      fullPath: '/galerie'
+      preLoaderRoute: typeof GalerieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/la-place': {
       id: '/la-place'
       path: '/la-place'
@@ -123,6 +147,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
   EquipeRoute: EquipeRoute,
+  GalerieRoute: GalerieRoute,
   LaPlaceRoute: LaPlaceRoute,
   MenuRoute: MenuRoute,
 }

@@ -13,6 +13,8 @@ export type Shot = {
   alt: string
   /** For cut-out images: a colour behind them, shown whole instead of cropped */
   bg?: string
+  /** Shown under the photo in the full-screen viewer (e.g. name · price) */
+  caption?: string
 }
 
 // Bento layout, one entry per tile (repeats if there are more photos)
@@ -87,6 +89,18 @@ function Tile({
       initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.3 }}
+      // When the gallery leaves (switching filters on /galerie), each tile
+      // wipes up and away, one after the other. On the tile itself, not
+      // the inner wipe: tiles never scrolled to must leave too.
+      style={{ clipPath: 'inset(0% 0% 0% 0% round 0.75rem)' }}
+      exit={{
+        clipPath: 'inset(0% 0% 100% 0% round 0.75rem)',
+        transition: {
+          duration: 0.35,
+          ease: [0.65, 0, 0.35, 1],
+          delay: Math.min(index, 6) * 0.03,
+        },
+      }}
     >
       <motion.div
         className="absolute inset-0 overflow-hidden rounded-lg"
@@ -231,8 +245,15 @@ function Lightbox({
           >
             <ChevronRight className="size-6" />
           </LightboxButton>
-          <p className="text-cream absolute bottom-5 left-1/2 -translate-x-1/2 text-sm tabular-nums">
-            {index + 1} / {shots.length}
+          <p className="text-cream absolute bottom-5 left-1/2 w-max max-w-[80vw] -translate-x-1/2 text-center text-sm">
+            {shot.caption && (
+              <span className="mb-1 block text-base font-bold">
+                {shot.caption}
+              </span>
+            )}
+            <span className="tabular-nums">
+              {index + 1} / {shots.length}
+            </span>
           </p>
         </motion.div>
       )}

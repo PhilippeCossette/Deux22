@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { MotionConfig, motion } from 'motion/react'
 import { useRef } from 'react'
 
-import character from '#/assets/hero/character.png'
+import luchadorFlying from '#/assets/hero/luchador-flying.png'
 import { FadeUp, RiseTitle, WordReveal } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
 import { HeroSecondary } from '#/components/hero/HeroSecondary'
@@ -51,7 +51,7 @@ function TeamPage() {
               <RiseTitle text="Bienvenue au Deux22!" onView />
             </h2>
             <motion.img
-              src={character}
+              src={luchadorFlying}
               alt=""
               aria-hidden="true"
               draggable={false}
