@@ -8,9 +8,12 @@ import { MENU } from '#/content/drinks'
 
 export const SITE = {
   name: 'Deux22',
-  /** The live address, no slash at the end. Used for links in search
-   * results and when the site is shared. */
-  url: 'https://deux22.com',
+  /** The live address (no slash at the end), used in share cards and
+   * search results. Set automatically at build time from the Vercel
+   * domain, see vite.config.ts; to force one, set SITE_URL on Vercel. */
+  url: import.meta.env.VITE_SITE_URL as string,
+  /** False on Vercel preview deployments: kept out of search results */
+  indexable: import.meta.env.VITE_INDEXABLE as boolean,
   /** Short line used in the home page title */
   tagline: 'Bar, bouffe mexicaine & boutique à Québec',
   ogImage: '/og-image.jpg',

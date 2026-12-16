@@ -53,9 +53,12 @@ background).
 - `og-image.jpg`: the image shown when the site is shared (1200 × 630).
 - `favicon-*.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`:
   icons (browser tab, phone home screen).
-- `sitemap.xml`: list of pages for Google. Add a line if a page is created.
-- `robots.txt`: lets search engines and AI assistants read the site.
 
-`/llms.txt` (a summary of the site for AI assistants) and the Google
-structured data (hours, address, menu) are generated automatically from the
-files above: nothing to maintain.
+`/llms.txt` (a summary of the site for AI assistants), `/sitemap.xml`,
+`/robots.txt` and the Google structured data (hours, address, menu) are
+generated automatically from the files above: nothing to maintain. A new
+page goes in the sitemap list in `src/lib/crawl.ts`.
+
+The site address used in share cards and the sitemap is set by itself from
+the Vercel domain (see `vite.config.ts`). Vercel preview links are kept out
+of Google.
