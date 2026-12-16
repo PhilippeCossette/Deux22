@@ -4,7 +4,7 @@ import { useLenis } from 'lenis/react'
 import { ArrowUp, ArrowUpRight, MapPin } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import luchadorLying from '#/assets/hero/luchador-lying.png'
+import luchadorLying from '#/assets/illustrations/luchador-couche.webp'
 import { EASE } from '#/components/motion/primitives'
 import { FOOTER_INVITE, FOOTER_PLACE, FOOTER_SOCIALS } from '#/content/footer'
 import {
@@ -150,7 +150,9 @@ export function SiteFooter() {
             whileInView="shown"
             viewport={{ once: true, amount: 0.3 }}
           >
-            <div className="overflow-hidden">
+            {/* The letters reach above their tight line box: the padding
+                gives them room inside the mask, the margin cancels it out */}
+            <div className="-mt-[0.2em] overflow-hidden pt-[0.2em]">
               <motion.p
                 className="font-display text-sun-300 text-[1em] leading-[0.8] uppercase"
                 variants={{ hidden: { y: '40%' }, shown: { y: '0%' } }}
@@ -202,9 +204,9 @@ export function SiteFooter() {
  * - y: 0 = lying right on top of the letters; positive sinks him into
  *   them, negative lifts him
  */
-const LYING = { width: 1.2, x: 1.95, y: 0.02 }
+const LYING = { width: 1.2, x: 1.95, y: 0.18 }
 
-// Where the drawing is inside luchador-lying.png, and the PNG's size
+// Where the drawing is inside luchador-couche.webp, and the PNG's size
 const CROP = { x: 64, y: 459, bottom: 827, w: 1098, imgW: 1202 }
 // Top of the capitals, in em of the wordmark
 const CAP_TOP = 0.05

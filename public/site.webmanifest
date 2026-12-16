@@ -1,0 +1,20 @@
+{
+  "name": "Deux22",
+  "short_name": "Deux22",
+  "description": "Bar, bouffe mexicaine & boutique à Québec",
+  "lang": "fr-CA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e7e2dd",
+  "theme_color": "#ffda48",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

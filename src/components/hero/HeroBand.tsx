@@ -26,10 +26,10 @@ export function HeroBand({ items, action }: Banner) {
         <Marquee baseVelocity={-2} className="py-3">
           {items.map((t, i) => (
             <span key={`${t}-${i}`} className="flex items-center">
-              <span className="font-display text-trim-cap px-5 text-[clamp(1.75rem,4vw,3rem)] leading-none uppercase md:px-8">
+              <span className="font-display text-trim-cap px-5 text-[clamp(1.25rem,4vw,3rem)] leading-none uppercase md:px-8">
                 {t}
               </span>
-              <SunMark className="text-cream w-10 md:w-14" />
+              <SunMark className="text-cream w-7 md:w-14" />
             </span>
           ))}
         </Marquee>

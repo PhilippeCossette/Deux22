@@ -1,6 +1,15 @@
 import { words } from '#/components/motion/primitives'
 import type { Token } from '#/components/motion/primitives'
 
+import type { Photo } from '#/lib/photo'
+import conceptPhoto from '#/assets/explore/le-concept.webp?photo'
+import teamPhoto from '#/assets/explore/l-equipe.webp?photo'
+import placePhoto from '#/assets/explore/la-place.webp?photo'
+import spotBar from '#/assets/la-place/bar.webp?photo'
+import spotShop from '#/assets/la-place/boutique.webp?photo'
+import spotTable from '#/assets/la-place/table.webp?photo'
+import spotTerrasse from '#/assets/la-place/terrasse.webp?photo'
+
 /* All the "about" copy in one place. */
 
 /** Le concept: the lead sentence, with the three passions highlighted. */
@@ -74,3 +83,84 @@ export const PLACE_LEAD: Array<Token> = [
 
 export const PLACE_BODY =
   'Le local à aire ouverte permet de siroter un drink au comptoir du bar, de manger entre amis aux tables bistro ou de magasiner un verre à la main. Une terrasse intérieure fait également le bonheur des habitués de la place.'
+
+/* ------------------------------------------------------------------ */
+/* Photo cards linking the about pages (shown at the bottom of them)   */
+/* ------------------------------------------------------------------ */
+
+export type PageKey = 'concept' | 'equipe' | 'place'
+
+export const ABOUT_PAGES: Array<{
+  key: PageKey
+  to: '/a-propos' | '/equipe' | '/la-place'
+  title: string
+  line: string
+  fill: string
+  /** Full-bleed background photo */
+  img: Photo
+  /** object-position, to keep the subject in frame */
+  imgPos: string
+}> = [
+  {
+    key: 'concept',
+    to: '/a-propos',
+    title: 'Le concept',
+    line: '3 en 1 depuis 2015',
+    fill: 'bg-sun-300',
+    img: conceptPhoto,
+    imgPos: 'object-[50%_40%]',
+  },
+  {
+    key: 'equipe',
+    to: '/equipe',
+    title: "L'équipe",
+    line: 'Du monde qui aime le monde',
+    fill: 'bg-chili',
+    img: teamPhoto,
+    imgPos: 'object-[50%_30%]',
+  },
+  {
+    key: 'place',
+    to: '/la-place',
+    title: 'La place',
+    line: 'En plein cœur de St-Roch',
+    fill: 'bg-luchador',
+    img: placePhoto,
+    imgPos: 'object-[50%_35%]',
+  },
+]
+
+/* ------------------------------------------------------------------ */
+/* La place: the four spots of the open-plan space                     */
+/* ------------------------------------------------------------------ */
+
+export const PLACE_SPOTS = [
+  {
+    title: 'Le bar',
+    line: 'Siroter un drink au comptoir du bar.',
+    fill: 'bg-sun-300',
+    img: spotBar,
+    imgPos: 'object-[50%_35%]',
+  },
+  {
+    title: 'Les tables bistro',
+    line: 'Manger entre amis aux tables bistro.',
+    fill: 'bg-chili',
+    img: spotTable,
+    imgPos: 'object-[50%_45%]',
+  },
+  {
+    title: 'La boutique',
+    line: 'Magasiner un verre à la main.',
+    fill: 'bg-luchador',
+    img: spotShop,
+    imgPos: 'object-[50%_35%]',
+  },
+  {
+    title: 'La terrasse intérieure',
+    line: 'Le bonheur des habitués de la place.',
+    fill: 'bg-lime',
+    img: spotTerrasse,
+    imgPos: 'object-[50%_75%]',
+  },
+]

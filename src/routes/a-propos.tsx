@@ -25,16 +25,18 @@ import {
 } from '#/content/about'
 import { usePrefersReducedMotion } from '#/lib/use-prefers-reduced-motion'
 import { Flow } from '#/components/motion/Flow'
+import { PAGE_SEO } from '#/content/seo'
+import { seo } from '#/lib/seo'
 
 export const Route = createFileRoute('/a-propos')({
-  head: () => ({ meta: [{ title: 'Le concept · Deux22' }] }),
+  head: () => seo(PAGE_SEO.concept, '/a-propos'),
   component: ConceptPage,
 })
 
 function ConceptPage() {
   return (
     <MotionConfig reducedMotion="user">
-      <main>
+      <main id="contenu" tabIndex={-1} className="outline-none">
         <Flow>
           <HeroSecondary title="Le concept" subtitle="À propos" />
 
@@ -64,7 +66,9 @@ function ConceptPage() {
               baseVelocity={-2.5}
               className="bg-chili text-ink py-6 md:py-8"
             >
-              <span className="font-display px-6 text-[clamp(3rem,9vw,8rem)] leading-none uppercase md:px-10">
+              {/* text-trim-cap: the box hugs the capitals, so the words sit
+                  in the vertical middle of the band */}
+              <span className="font-display text-trim-cap px-6 text-[clamp(3rem,9vw,8rem)] leading-none uppercase md:px-10">
                 Rassembler les gens et les cultures
               </span>
               <SunMark className="text-ink w-24 md:w-36" />

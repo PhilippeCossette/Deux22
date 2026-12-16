@@ -20,7 +20,9 @@ export function ContactSection({ aside }: { aside: 'hours' | 'map' }) {
         className="mx-auto max-w-[1280px] px-4 pb-24 sm:px-8 md:pb-36"
       >
         <div className="grid gap-10 md:grid-cols-12 md:gap-8 lg:gap-12">
-          <div className="flex flex-col md:col-span-5">
+          {/* min-w-0 on both columns: a long value (the email) wraps instead of
+              widening the column past the screen on small phones */}
+          <div className="flex min-w-0 flex-col md:col-span-5">
             <FadeUp>
               <h2
                 id="contact-title"
@@ -65,15 +67,20 @@ export function ContactSection({ aside }: { aside: 'hours' | 'map' }) {
           </div>
 
           <motion.div
-            // isolate: keeps Leaflet's own z-indexes (up to 1000) under the nav
-            className="ring-ink relative isolate overflow-hidden rounded-lg ring-2 md:col-span-7"
+            // isolate: keeps Leaflet's own z-indexes (up to 1000) under the nav.
+            // The map gets a frame; the hours are plain text.
+            className={`relative isolate min-w-0 md:col-span-7 ${
+              aside === 'map'
+                ? 'ring-ink overflow-hidden rounded-lg ring-2'
+                : ''
+            }`}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8, ease: EASE }}
           >
             {aside === 'hours' ? (
-              <HoursCard className="h-full md:min-h-[34rem]" />
+              <HoursCard />
             ) : (
               <PlaceMap className="h-[24rem] md:h-full md:min-h-[34rem]" />
             )}
@@ -123,7 +130,7 @@ function Row({
           <span className="text-ink/50 block text-xs font-bold tracking-widest uppercase">
             {label}
           </span>
-          <span className="mt-1 block text-xl font-bold break-words md:text-2xl">
+          <span className="mt-1 block text-xl font-bold [overflow-wrap:anywhere] md:text-2xl">
             {children}
           </span>
         </span>

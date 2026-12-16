@@ -7,9 +7,10 @@ import type { MotionValue } from 'motion/react'
 
 import { EASE } from '#/components/motion/primitives'
 import { usePrefersReducedMotion } from '#/lib/use-prefers-reduced-motion'
+import type { Photo } from '#/lib/photo'
 
 export type Shot = {
-  src: string
+  src: Photo
   alt: string
   /** For cut-out images: a colour behind them, shown whole instead of cropped */
   bg?: string
@@ -33,8 +34,16 @@ const DRIFT = [40, -30, 60, -20, 30, -40]
 /**
  * Photo grid: tiles wipe in when scrolled to and drift a little with the
  * scroll. A click opens a full-screen viewer (arrows, Esc, swipe).
+ * `priority`: how many of the first photos load right away (when the
+ * gallery is near the top of the page); the rest load as you scroll.
  */
-export function Gallery({ shots }: { shots: Array<Shot> }) {
+export function Gallery({
+  shots,
+  priority = 0,
+}: {
+  shots: Array<Shot>
+  priority?: number
+}) {
   const ref = useRef<HTMLUListElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -55,6 +64,7 @@ export function Gallery({ shots }: { shots: Array<Shot> }) {
             index={i}
             className={TILES[i % TILES.length]}
             progress={scrollYProgress}
+            eager={i < priority}
             onOpen={() => setOpen(i)}
           />
         ))}
@@ -69,12 +79,14 @@ function Tile({
   index,
   className,
   progress,
+  eager,
   onOpen,
 }: {
   shot: Shot
   index: number
   className: string
   progress: MotionValue<number>
+  eager: boolean
   onOpen: () => void
 }) {
   const still = usePrefersReducedMotion()
@@ -121,9 +133,16 @@ function Tile({
             className={`absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105 ${shot.bg ?? ''}`}
           >
             <motion.img
-              src={shot.src}
+              src={shot.src.src}
+              srcSet={shot.src.srcset}
+              sizes={
+                className.includes('col-span-2')
+                  ? '(min-width: 768px) min(50vw, 640px), 100vw'
+                  : '(min-width: 768px) min(25vw, 320px), 50vw'
+              }
               alt=""
-              loading="lazy"
+              loading={eager ? 'eager' : 'lazy'}
+              fetchPriority={eager ? 'high' : 'auto'}
               decoding="async"
               draggable={false}
               className={`absolute inset-x-0 top-[-15%] h-[130%] w-full select-none ${
@@ -199,7 +218,9 @@ function Lightbox({
           <AnimatePresence initial={false} custom={dir} mode="popLayout">
             <motion.img
               key={index}
-              src={shot.src}
+              src={shot.src.src}
+              srcSet={shot.src.srcset}
+              sizes="(min-width: 768px) 80vw, 100vw"
               alt={shot.alt}
               custom={dir}
               draggable={false}

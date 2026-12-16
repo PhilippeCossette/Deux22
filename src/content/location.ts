@@ -26,9 +26,6 @@ const query = encodeURIComponent(
 /** Opens directions in Google Maps (Apple Maps users get it in the browser). */
 export const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${query}`
 
-/** Opens the place in Google Maps. */
-export const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${query}`
-
 /* Opening hours (as on Google). Hours of the day: 11 = 11 h, and past
  * midnight keeps counting: 25 = 1 h, 27 = 3 h the next morning. The
  * home page's hours card shows the week from them and works out "Ouvert /
@@ -45,19 +42,7 @@ export const HOURS_WEEK: Array<{ open: number; close: number }> = [
   { open: 11, close: 27 }, // samedi
 ]
 
-/** Days that differ from the usual hours, by month and day. `close: null`
- * means closed all day (the night before still ends as usual). */
-export const HOURS_EXCEPTIONS: Array<{
-  month: number
-  day: number
-  close: number | null
-}> = [
-  { month: 12, day: 24, close: 16 },
-  { month: 12, day: 25, close: null },
-  { month: 1, day: 1, close: null },
-]
-
-/** The exceptions as worded on the site (keep in step with the list above) */
+/** Days that differ from the usual hours, as shown under the week */
 export const HOURS_NOTES = [
   'Fermeture à 16 h le 24 décembre',
   'Fermé les 25 décembre et 1er janvier',

@@ -2,15 +2,17 @@ import { createFileRoute } from '@tanstack/react-router'
 import { MotionConfig, motion } from 'motion/react'
 import { useRef } from 'react'
 
-import luchadorFlying from '#/assets/hero/luchador-flying.png'
+import welcomeImage from '#/assets/equipe/bienvenue.webp?photo&wide'
 import { FadeUp, RiseTitle, WordReveal } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
 import { HeroSecondary } from '#/components/hero/HeroSecondary'
 import { TEAM_BODY, TEAM_CLOSING, TEAM_LEAD, TEAM_ROLES } from '#/content/about'
 import { Flow } from '#/components/motion/Flow'
+import { PAGE_SEO } from '#/content/seo'
+import { seo } from '#/lib/seo'
 
 export const Route = createFileRoute('/equipe')({
-  head: () => ({ meta: [{ title: "L'équipe · Deux22" }] }),
+  head: () => seo(PAGE_SEO.equipe, '/equipe'),
   component: TeamPage,
 })
 
@@ -21,7 +23,7 @@ const TILTS = [-6, 4, -3, 7, -5, 3, -8, 5, -2, 6]
 function TeamPage() {
   return (
     <MotionConfig reducedMotion="user">
-      <main>
+      <main id="contenu" tabIndex={-1} className="outline-none">
         <Flow>
           <HeroSecondary title="L'équipe" subtitle="Ou la famille Deux22" />
 
@@ -47,25 +49,21 @@ function TeamPage() {
 
           {/* Welcome */}
           <section className="relative mx-auto max-w-[1280px] overflow-x-clip px-4 pb-24 sm:px-8 md:pb-36">
+            <FadeUp className="mb-8 md:mb-12">
+              <img
+                src={welcomeImage.src}
+                srcSet={welcomeImage.srcset}
+                sizes="(min-width: 1280px) 1216px, 100vw"
+                width={welcomeImage.w}
+                height={welcomeImage.h}
+                alt=""
+                draggable={false}
+                className="bg-ink/5 aspect-video w-full rounded-lg object-cover select-none"
+              />
+            </FadeUp>
             <h2 className="text-[min(17vw,10rem)] leading-none uppercase">
               <RiseTitle text="Bienvenue au Deux22!" onView />
             </h2>
-            <motion.img
-              src={luchadorFlying}
-              alt=""
-              aria-hidden="true"
-              draggable={false}
-              className="pointer-events-none mt-6 ml-auto w-64 select-none md:absolute md:right-8 md:-bottom-6 md:mt-0 md:w-96"
-              initial={{ opacity: 0, x: 120, rotate: 20 }}
-              whileInView={{ opacity: 1, x: 0, rotate: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{
-                type: 'spring',
-                stiffness: 90,
-                damping: 12,
-                delay: 0.4,
-              }}
-            />
           </section>
 
           <section className="mx-auto max-w-[1280px] px-4 pb-24 sm:px-8 md:pb-36">

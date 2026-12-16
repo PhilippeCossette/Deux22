@@ -1,10 +1,5 @@
 @import 'tailwindcss';
 @import 'lenis/dist/lenis.css';
-@plugin '@tailwindcss/typography';
-
-@import 'tw-animate-css';
-
-@custom-variant dark (&:is(.dark *));
 
 /* Inner-page heroes: text beside the character (instead of stacked) from
    900px, or from 640px when the screen is wider than tall (landscape) */
@@ -72,60 +67,11 @@
   --color-luchador: #f7a1b4;
   --color-chili: #ff5a1a;
 
-  --radius-card: 0.5rem;
+  /* default border colour (a warm grey) */
+  --color-border: #d4cdc6;
 
   /* hero switches from stacked (mobile) to side by side */
   --breakpoint-hero: 56.25rem;
-}
-
-/* shadcn/ui tokens, mapped onto the brand */
-:root {
-  --background: var(--color-sand);
-  --foreground: var(--color-ink);
-  --card: var(--color-cream);
-  --card-foreground: var(--color-ink);
-  --popover: var(--color-cream);
-  --popover-foreground: var(--color-ink);
-  --primary: var(--color-ink);
-  --primary-foreground: #ffffff;
-  --secondary: var(--color-sun-300);
-  --secondary-foreground: var(--color-ink);
-  --muted: #ddd7d1;
-  --muted-foreground: #5b5650;
-  --accent: var(--color-sun-300);
-  --accent-foreground: var(--color-ink);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: #d4cdc6;
-  --input: #d4cdc6;
-  --ring: var(--color-ink);
-  --radius: 0.5rem;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
 }
 
 /* The hero's yellow gradient (52deg, measured from the design) */
@@ -155,7 +101,7 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ink/50;
   }
   html,
   body,
@@ -163,7 +109,7 @@
     min-height: 100%;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-sand text-ink font-sans antialiased;
     overflow-x: hidden;
   }
   h1,

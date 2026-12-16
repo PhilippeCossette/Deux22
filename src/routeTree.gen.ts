@@ -14,6 +14,7 @@ import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as EquipeRouteImport } from './routes/equipe'
 import { Route as GalerieRouteImport } from './routes/galerie'
 import { Route as LaPlaceRouteImport } from './routes/la-place'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MenuRouteImport } from './routes/menu'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const LaPlaceRoute = LaPlaceRouteImport.update({
   path: '/la-place',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MenuRoute = MenuRouteImport.update({
   id: '/menu',
   path: '/menu',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/equipe': typeof EquipeRoute
   '/galerie': typeof GalerieRoute
   '/la-place': typeof LaPlaceRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/menu': typeof MenuRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/equipe': typeof EquipeRoute
   '/galerie': typeof GalerieRoute
   '/la-place': typeof LaPlaceRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/menu': typeof MenuRoute
 }
 export interface FileRoutesById {
@@ -70,13 +78,28 @@ export interface FileRoutesById {
   '/equipe': typeof EquipeRoute
   '/galerie': typeof GalerieRoute
   '/la-place': typeof LaPlaceRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/menu': typeof MenuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/a-propos' | '/equipe' | '/galerie' | '/la-place' | '/menu'
+  fullPaths:
+    | '/'
+    | '/a-propos'
+    | '/equipe'
+    | '/galerie'
+    | '/la-place'
+    | '/llms.txt'
+    | '/menu'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/a-propos' | '/equipe' | '/galerie' | '/la-place' | '/menu'
+  to:
+    | '/'
+    | '/a-propos'
+    | '/equipe'
+    | '/galerie'
+    | '/la-place'
+    | '/llms.txt'
+    | '/menu'
   id:
     | '__root__'
     | '/'
@@ -84,6 +107,7 @@ export interface FileRouteTypes {
     | '/equipe'
     | '/galerie'
     | '/la-place'
+    | '/llms.txt'
     | '/menu'
   fileRoutesById: FileRoutesById
 }
@@ -93,6 +117,7 @@ export interface RootRouteChildren {
   EquipeRoute: typeof EquipeRoute
   GalerieRoute: typeof GalerieRoute
   LaPlaceRoute: typeof LaPlaceRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   MenuRoute: typeof MenuRoute
 }
 
@@ -133,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LaPlaceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/menu': {
       id: '/menu'
       path: '/menu'
@@ -149,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   EquipeRoute: EquipeRoute,
   GalerieRoute: GalerieRoute,
   LaPlaceRoute: LaPlaceRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   MenuRoute: MenuRoute,
 }
 export const routeTree = rootRouteImport

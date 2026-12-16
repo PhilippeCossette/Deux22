@@ -2,52 +2,10 @@ import { Link } from '@tanstack/react-router'
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 
-import tacos from '#/assets/linksection/luchadors-sharing-tacos.jpg'
-import drink from '#/assets/linksection/luchador-serving-beer.jpg'
-import shop from '#/assets/linksection/tshirts-on-brick-wall.jpg'
 import { EASE } from '#/components/motion/primitives'
 
-export type PageKey = 'concept' | 'equipe' | 'place'
-
-const PAGES: Array<{
-  key: PageKey
-  to: '/a-propos' | '/equipe' | '/la-place'
-  title: string
-  line: string
-  fill: string
-  /** Full-bleed background photo */
-  img: string
-  /** object-position, to keep the subject in frame */
-  imgPos: string
-}> = [
-  {
-    key: 'concept',
-    to: '/a-propos',
-    title: 'Le concept',
-    line: '3 en 1 depuis 2015',
-    fill: 'bg-sun-300',
-    img: tacos,
-    imgPos: 'object-[50%_40%]',
-  },
-  {
-    key: 'equipe',
-    to: '/equipe',
-    title: "L'équipe",
-    line: 'Du monde qui aime le monde',
-    fill: 'bg-chili',
-    img: drink,
-    imgPos: 'object-[50%_30%]',
-  },
-  {
-    key: 'place',
-    to: '/la-place',
-    title: 'La place',
-    line: 'En plein cœur de St-Roch',
-    fill: 'bg-luchador',
-    img: shop,
-    imgPos: 'object-[50%_35%]',
-  },
-]
+import { ABOUT_PAGES } from '#/content/about'
+import type { PageKey } from '#/content/about'
 
 /**
  * Cards linking to the inner pages, each over a full-bleed photo. On hover
@@ -55,7 +13,7 @@ const PAGES: Array<{
  * tints it, and the arrow shoots off and comes back.
  */
 export function ExploreLinks({ exclude }: { exclude?: PageKey }) {
-  const pages = PAGES.filter((p) => p.key !== exclude)
+  const pages = ABOUT_PAGES.filter((p) => p.key !== exclude)
   return (
     <ul
       className={`grid gap-3 ${pages.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}
@@ -75,7 +33,9 @@ export function ExploreLinks({ exclude }: { exclude?: PageKey }) {
             >
               {/* Background photo */}
               <motion.img
-                src={p.img}
+                src={p.img.src}
+                srcSet={p.img.srcset}
+                sizes="(min-width: 768px) min(34vw, 430px), 100vw"
                 alt=""
                 aria-hidden="true"
                 draggable={false}
