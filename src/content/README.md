@@ -18,6 +18,7 @@ controls. After a change, the site updates by itself in `npm run dev`.
 | Gallery photo details (captions, prices shown in the viewer)                  | `gallery.ts`  |
 | Scrolling bands under the heroes                                              | `banners.ts`  |
 | Navigation links (top bar, mobile menu)                                       | `nav.ts`      |
+| Privacy page (/confidentialite): text, contact, update date                   | `privacy.ts`  |
 | Footer and social networks (Instagram, Facebook)                              | `footer.ts`   |
 | **Google / sharing**: page titles, descriptions, site address                 | `seo.ts`      |
 

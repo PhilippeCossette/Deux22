@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as EquipeRouteImport } from './routes/equipe'
 import { Route as GalerieRouteImport } from './routes/galerie'
 import { Route as LaPlaceRouteImport } from './routes/la-place'
@@ -27,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const AProposRoute = AProposRouteImport.update({
   id: '/a-propos',
   path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EquipeRoute = EquipeRouteImport.update({
@@ -68,6 +74,7 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/confidentialite': typeof ConfidentialiteRoute
   '/equipe': typeof EquipeRoute
   '/galerie': typeof GalerieRoute
   '/la-place': typeof LaPlaceRoute
@@ -79,6 +86,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/confidentialite': typeof ConfidentialiteRoute
   '/equipe': typeof EquipeRoute
   '/galerie': typeof GalerieRoute
   '/la-place': typeof LaPlaceRoute
@@ -91,6 +99,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
+  '/confidentialite': typeof ConfidentialiteRoute
   '/equipe': typeof EquipeRoute
   '/galerie': typeof GalerieRoute
   '/la-place': typeof LaPlaceRoute
@@ -104,6 +113,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/a-propos'
+    | '/confidentialite'
     | '/equipe'
     | '/galerie'
     | '/la-place'
@@ -115,6 +125,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/a-propos'
+    | '/confidentialite'
     | '/equipe'
     | '/galerie'
     | '/la-place'
@@ -126,6 +137,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/a-propos'
+    | '/confidentialite'
     | '/equipe'
     | '/galerie'
     | '/la-place'
@@ -138,6 +150,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
+  ConfidentialiteRoute: typeof ConfidentialiteRoute
   EquipeRoute: typeof EquipeRoute
   GalerieRoute: typeof GalerieRoute
   LaPlaceRoute: typeof LaPlaceRoute
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/a-propos'
       fullPath: '/a-propos'
       preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confidentialite': {
+      id: '/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof ConfidentialiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/equipe': {
@@ -218,6 +238,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
+  ConfidentialiteRoute: ConfidentialiteRoute,
   EquipeRoute: EquipeRoute,
   GalerieRoute: GalerieRoute,
   LaPlaceRoute: LaPlaceRoute,

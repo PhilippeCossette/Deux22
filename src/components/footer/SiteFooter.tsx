@@ -168,8 +168,14 @@ export function SiteFooter() {
         {/* Bottom line */}
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-6 text-sm sm:px-8">
           <p className="text-cream/50">
-            © {new Date().getFullYear()} Deux22 · Made by{' '}
-            <span className="text-cream/80 font-bold">PhilK7</span>
+            © {new Date().getFullYear()} Deux22 ·{' '}
+            <Link
+              to="/confidentialite"
+              className="text-cream/70 hover:text-sun-300 underline underline-offset-4 transition-colors"
+            >
+              Confidentialité
+            </Link>{' '}
+            · Made by <span className="text-cream/80 font-bold">PhilK7</span>
           </p>
           <button
             type="button"
@@ -178,7 +184,7 @@ export function SiteFooter() {
                 ? lenis.scrollTo(0, { duration: 1.6 })
                 : window.scrollTo({ top: 0, behavior: 'smooth' })
             }
-            className="group text-cream/70 hover:text-sun-300 inline-flex items-center gap-1.5 font-bold transition-colors"
+            className="group text-cream/70 hover:text-sun-300 inline-flex shrink-0 items-center gap-1.5 font-bold whitespace-nowrap transition-colors"
           >
             Haut de page
             <ArrowUp
