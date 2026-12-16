@@ -6,22 +6,12 @@ import {
   useScroll,
 } from 'motion/react'
 import { useLenis } from 'lenis/react'
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  ChevronDown,
-} from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { EASE } from '#/components/motion/primitives'
-import {
-  NAV_CTA,
-  NAV_LINKS,
-  isCurrent,
-  isSubCurrent,
-} from '#/content/nav'
+import { NAV_CTA, NAV_LINKS, isCurrent, isSubCurrent } from '#/content/nav'
 import type { NavLink, NavSubLink } from '#/content/nav'
 
 /**

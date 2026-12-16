@@ -1,16 +1,9 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { MotionConfig, motion } from 'motion/react'
 import { useLenis } from 'lenis/react'
-import { useDeferredValue, useRef } from 'react'
+import { Suspense, useDeferredValue, useRef } from 'react'
 
-import drinkCut from '#/assets/linksection/red-cocktail-cutout.png'
-import drink from '#/assets/linksection/luchador-serving-beer.jpg'
-import shopCut from '#/assets/linksection/navy-tshirt-cutout.png'
-import shop from '#/assets/linksection/tshirts-on-brick-wall.jpg'
-import tacosCut from '#/assets/linksection/tostada-cutout.png'
-import tacos from '#/assets/linksection/luchadors-sharing-tacos.jpg'
 import { Gallery } from '#/components/menu/Gallery'
-import type { Shot } from '#/components/menu/Gallery'
 import { MenuBoard } from '#/components/menu/MenuBoard'
 import { FadeUp, RiseTitle } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
@@ -19,7 +12,10 @@ import { MENU } from '#/content/drinks'
 import { FOOD } from '#/content/food'
 import { Flow } from '#/components/motion/Flow'
 
-type Carte = 'bouffe' | 'bar'
+import { MENU_HEROES, MENU_SHOTS, MENU_TABS } from '#/content/menu'
+import type { Carte } from '#/content/menu'
+import { PAGE_SEO } from '#/content/seo'
+import { seo } from '#/lib/seo'
 
 export const Route = createFileRoute('/menu')({
   // ?carte=bar opens the drinks; anything else shows the food
@@ -29,35 +25,12 @@ export const Route = createFileRoute('/menu')({
         ? search.carte
         : undefined,
   }),
-  head: ({ match }) => ({
-    meta: [
-      { title: `${HEROES[match.search.carte ?? 'bouffe'].title} · Deux22` },
-    ],
-  }),
+  head: ({ match }) =>
+    match.search.carte === 'bar'
+      ? seo(PAGE_SEO.menuBar, '/menu?carte=bar')
+      : seo(PAGE_SEO.menuBouffe, '/menu'),
   component: MenuPage,
 })
-
-// Hero for each menu. The standing luchador peeks in by default: tune him
-// in PEEKS (HeroSecondary.tsx) or pass `peek={{ ...PEEKS.luchador, … }}`.
-const HEROES: Record<Carte, { title: string; subtitle: string }> = {
-  bouffe: { title: 'La bouffe', subtitle: 'Cuisine mexicaine de rue' },
-  bar: { title: 'Le bar', subtitle: 'Bières, mezcal, tequila & cocktails' },
-}
-
-const CARTES: Array<{ key: Carte; label: string; fill: string }> = [
-  { key: 'bouffe', label: 'Bouffe', fill: 'bg-chili' },
-  { key: 'bar', label: 'Bar', fill: 'bg-sun-300' },
-]
-
-// Placeholder images from the link section: swap in real menu shots
-const SHOTS: Array<Shot> = [
-  { src: tacos, alt: 'Tacos partagés entre luchadors masqués' },
-  { src: drink, alt: 'Luchador servant une bière au comptoir' },
-  { src: shop, alt: 'T-shirts Deux22 sur le mur de briques' },
-  { src: drinkCut, alt: 'Cocktail rouge à la lime', bg: 'bg-sun-300' },
-  { src: shopCut, alt: 'T-shirt Deux22', bg: 'bg-luchador' },
-  { src: tacosCut, alt: 'Un taco garni', bg: 'bg-chili' },
-]
 
 // "15:00" -> "15h"
 const hour = (t: string) => t.replace(/:00$/, 'h').replace(':', 'h')
@@ -93,7 +66,7 @@ function MenuPage() {
       aria-label="Choisir le menu"
       className="bg-ink/5 flex shrink-0 rounded-full p-1"
     >
-      {CARTES.map((c) => (
+      {MENU_TABS.map((c) => (
         <button
           key={c.key}
           type="button"
@@ -116,10 +89,10 @@ function MenuPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main>
+      <main id="contenu" tabIndex={-1} className="outline-none">
         <Flow>
           <HeroSecondary
-            {...HEROES[carte]}
+            {...MENU_HEROES[carte]}
             banner={{
               items: [
                 'Happy hour',
@@ -129,23 +102,26 @@ function MenuPage() {
               ],
             }}
           />
+          {/* Suspense: the long list hydrates on its own (see __root.tsx) */}
           <div ref={boardRef}>
-            <motion.div
-              key={boardCarte}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4 }}
-            >
-              {boardCarte === 'bar' ? (
-                <MenuBoard categories={MENU.categories} switcher={switcher} />
-              ) : (
-                <MenuBoard
-                  categories={FOOD.categories}
-                  options={FOOD.options}
-                  switcher={switcher}
-                />
-              )}
-            </motion.div>
+            <Suspense>
+              <motion.div
+                key={boardCarte}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.4 }}
+              >
+                {boardCarte === 'bar' ? (
+                  <MenuBoard categories={MENU.categories} switcher={switcher} />
+                ) : (
+                  <MenuBoard
+                    categories={FOOD.categories}
+                    options={FOOD.options}
+                    switcher={switcher}
+                  />
+                )}
+              </motion.div>
+            </Suspense>
           </div>
 
           {/* Gallery */}
@@ -166,7 +142,9 @@ function MenuPage() {
                 </p>
               </FadeUp>
             </div>
-            <Gallery shots={SHOTS} />
+            <Suspense>
+              <Gallery shots={MENU_SHOTS} />
+            </Suspense>
           </section>
 
           <section className="mx-auto max-w-[1280px] px-4 pb-24 sm:px-8 md:pb-36">

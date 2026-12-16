@@ -12,6 +12,8 @@ import { GALLERY, GALLERY_FILTERS, GALLERY_TAGS } from '#/content/gallery'
 import type { GalleryTag } from '#/content/gallery'
 import { FOOTER_SOCIALS } from '#/content/footer'
 import type { Shot } from '#/components/menu/Gallery'
+import { PAGE_SEO } from '#/content/seo'
+import { seo } from '#/lib/seo'
 
 // Photos shown at first, and added by each click on "Plus de photos"
 const PAGE = 12
@@ -26,13 +28,11 @@ export const Route = createFileRoute('/galerie')({
   ): { filtre?: GalleryTag } => ({
     filtre: GALLERY_TAGS.find((t) => t === search.filtre),
   }),
-  head: ({ match }) => ({
-    meta: [
-      {
-        title: `${match.search.filtre === 'boutique' ? 'La boutique' : 'Galerie'} · Deux22`,
-      },
-    ],
-  }),
+  // The Boutique filter is its own page for search engines
+  head: ({ match }) =>
+    match.search.filtre === 'boutique'
+      ? seo(PAGE_SEO.boutique, '/galerie?filtre=boutique')
+      : seo(PAGE_SEO.galerie, '/galerie'),
   component: GalleryPage,
 })
 
@@ -45,7 +45,7 @@ function GalleryPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main>
+      <main id="contenu" tabIndex={-1} className="outline-none">
         <Flow>
           <HeroSecondary
             {...(filtre === 'boutique'
@@ -156,7 +156,7 @@ function PagedGallery({ shots }: { shots: Array<Shot> }) {
 
   return (
     <>
-      <Gallery shots={shots.slice(0, count)} />
+      <Gallery shots={shots.slice(0, count)} priority={2} />
       {left > 0 && (
         <div className="mt-12 flex justify-center md:mt-16">
           <motion.button

@@ -3,7 +3,7 @@ import { Minus, Plus } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { Map as LeafletMap } from 'leaflet'
 
-import face from '#/assets/hero/luchador-mask.png'
+import face from '#/assets/illustrations/masque-luchador.webp'
 import { ADDRESS } from '#/content/location'
 
 const ZOOM = { start: 16, min: 13, max: 19 }

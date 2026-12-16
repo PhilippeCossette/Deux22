@@ -25,16 +25,18 @@ import {
 } from '#/content/about'
 import { usePrefersReducedMotion } from '#/lib/use-prefers-reduced-motion'
 import { Flow } from '#/components/motion/Flow'
+import { PAGE_SEO } from '#/content/seo'
+import { seo } from '#/lib/seo'
 
 export const Route = createFileRoute('/a-propos')({
-  head: () => ({ meta: [{ title: 'Le concept · Deux22' }] }),
+  head: () => seo(PAGE_SEO.concept, '/a-propos'),
   component: ConceptPage,
 })
 
 function ConceptPage() {
   return (
     <MotionConfig reducedMotion="user">
-      <main>
+      <main id="contenu" tabIndex={-1} className="outline-none">
         <Flow>
           <HeroSecondary title="Le concept" subtitle="À propos" />
 

@@ -33,8 +33,16 @@ const DRIFT = [40, -30, 60, -20, 30, -40]
 /**
  * Photo grid: tiles wipe in when scrolled to and drift a little with the
  * scroll. A click opens a full-screen viewer (arrows, Esc, swipe).
+ * `priority`: how many of the first photos load right away (when the
+ * gallery is near the top of the page); the rest load as you scroll.
  */
-export function Gallery({ shots }: { shots: Array<Shot> }) {
+export function Gallery({
+  shots,
+  priority = 0,
+}: {
+  shots: Array<Shot>
+  priority?: number
+}) {
   const ref = useRef<HTMLUListElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -55,6 +63,7 @@ export function Gallery({ shots }: { shots: Array<Shot> }) {
             index={i}
             className={TILES[i % TILES.length]}
             progress={scrollYProgress}
+            eager={i < priority}
             onOpen={() => setOpen(i)}
           />
         ))}
@@ -69,12 +78,14 @@ function Tile({
   index,
   className,
   progress,
+  eager,
   onOpen,
 }: {
   shot: Shot
   index: number
   className: string
   progress: MotionValue<number>
+  eager: boolean
   onOpen: () => void
 }) {
   const still = usePrefersReducedMotion()
@@ -123,7 +134,8 @@ function Tile({
             <motion.img
               src={shot.src}
               alt=""
-              loading="lazy"
+              loading={eager ? 'eager' : 'lazy'}
+              fetchPriority={eager ? 'high' : 'auto'}
               decoding="async"
               draggable={false}
               className={`absolute inset-x-0 top-[-15%] h-[130%] w-full select-none ${

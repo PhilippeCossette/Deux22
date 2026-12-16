@@ -1,60 +1,24 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { MotionConfig, motion } from 'motion/react'
 
-import bar from '#/assets/about/la-place-bar.jpg'
-import shop from '#/assets/about/la-place-boutique.jpg'
-import table from '#/assets/about/la-place-table.jpg'
-import terrasse from '#/assets/about/la-place-terrasse.jpg'
 import { EASE, FadeUp, WordReveal } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
 import { HeroSecondary } from '#/components/hero/HeroSecondary'
 import { Flow } from '#/components/motion/Flow'
 import { ContactSection } from '#/components/contact/ContactSection'
-import { PLACE_BODY, PLACE_LEAD } from '#/content/about'
+import { PLACE_BODY, PLACE_LEAD, PLACE_SPOTS } from '#/content/about'
+import { PAGE_SEO } from '#/content/seo'
+import { seo } from '#/lib/seo'
 
 export const Route = createFileRoute('/la-place')({
-  head: () => ({ meta: [{ title: 'La place · Deux22' }] }),
+  head: () => seo(PAGE_SEO.place, '/la-place'),
   component: PlacePage,
 })
-
-// The four spots of the open-plan space, taken from the description.
-// Placeholder photos from the link section: swap in real shots of each
-// space (`imgPos` keeps the subject in frame).
-const SPOTS = [
-  {
-    title: 'Le bar',
-    line: 'Siroter un drink au comptoir du bar.',
-    fill: 'bg-sun-300',
-    img: bar,
-    imgPos: 'object-[50%_35%]',
-  },
-  {
-    title: 'Les tables bistro',
-    line: 'Manger entre amis aux tables bistro.',
-    fill: 'bg-chili',
-    img: table,
-    imgPos: 'object-[50%_45%]',
-  },
-  {
-    title: 'La boutique',
-    line: 'Magasiner un verre à la main.',
-    fill: 'bg-luchador',
-    img: shop,
-    imgPos: 'object-[50%_35%]',
-  },
-  {
-    title: 'La terrasse intérieure',
-    line: 'Le bonheur des habitués de la place.',
-    fill: 'bg-lime',
-    img: terrasse,
-    imgPos: 'object-[50%_75%]',
-  },
-]
 
 function PlacePage() {
   return (
     <MotionConfig reducedMotion="user">
-      <main>
+      <main id="contenu" tabIndex={-1} className="outline-none">
         <Flow>
           <HeroSecondary title="La place" subtitle="Quartier St-Roch, Québec" />
 
@@ -100,7 +64,7 @@ function Spots() {
         </h2>
       </FadeUp>
       <ul className="grid gap-6 md:grid-cols-2 md:gap-x-6 md:gap-y-10">
-        {SPOTS.map((spot, i) => (
+        {PLACE_SPOTS.map((spot, i) => (
           <motion.li
             key={spot.title}
             className={`group text-ink ring-ink rounded-lg p-3 ring-2 md:p-4 ${spot.fill}`}

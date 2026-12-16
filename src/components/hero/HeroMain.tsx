@@ -10,9 +10,9 @@ import { usePrefersReducedMotion } from '#/lib/use-prefers-reduced-motion'
 import type { MotionValue } from 'motion/react'
 import type { CSSProperties, ReactNode } from 'react'
 
-import tacos from '#/assets/hero/taco-in-hand.png'
-import luchadorFlying from '#/assets/hero/luchador-flying.png'
-import lime from '#/assets/illustration/lime-wedge.png'
+import tacos from '#/assets/hero/taco-en-main.webp'
+import luchadorFlying from '#/assets/illustrations/luchador-volant.webp'
+import lime from '#/assets/illustrations/quartier-de-lime.webp'
 import { HeroBand } from './HeroBand'
 import type { Banner } from './HeroBand'
 import { SunMark } from './SunMark'
@@ -172,7 +172,7 @@ export function HeroMain({ banner }: { banner?: Banner }) {
           The card. Everything is clipped to it.
           - 900px+: full-width yellow banner; the wordmark sits in a centred
             1280px column and the taco group is anchored to the screen's right
-            edge (the arm in tacos.png is cropped, so it must run off-screen).
+            edge (the arm in taco-en-main.webp is cropped, so it must run off-screen).
             --ul = one design px (1280 frame, capped at 1280px).
           - below 900px: exactly one screen tall (100svh); the wordmark sits at
             the top and the taco group fills the space left under it.
@@ -260,7 +260,7 @@ export function HeroMain({ banner }: { banner?: Banner }) {
               {/* Taco */}
               <motion.img
                 src={tacos}
-                alt="A hand holding a fried fish taco"
+                alt="Une main qui tient un taco au poisson frit"
                 draggable={false}
                 className="absolute max-w-none select-none"
                 style={{ left: u(531), top: u(216 - LIFT), width: u(749) }}

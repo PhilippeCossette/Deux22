@@ -286,12 +286,10 @@ function ItemRow({
   }
 
   return (
-    // No hover state while open, so the × keeps its angle
-    <motion.div
-      initial="rest"
-      whileHover={open ? undefined : 'hover'}
-      animate={open ? 'open' : 'rest'}
-    >
+    // The + button animates with CSS (not motion): there are dozens of
+    // rows, and plain CSS keeps the page quick to start. No hover state
+    // while open, so the × keeps its angle.
+    <div>
       <button
         type="button"
         aria-expanded={open}
@@ -300,32 +298,21 @@ function ItemRow({
         className="group relative flex w-full items-center gap-4 py-4 text-left outline-none md:py-5"
       >
         {summary}
-        <motion.span
+        <span
           aria-hidden="true"
-          className="border-ink/20 relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border group-focus-visible:ring-2 group-focus-visible:ring-ink"
+          className="border-ink/20 group-focus-visible:ring-ink relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full border group-focus-visible:ring-2"
         >
           {/* Accent fill growing in the button */}
-          <motion.span
-            className={`absolute inset-0 rounded-full ${accent}`}
-            variants={{
-              rest: { scale: 0 },
-              hover: { scale: 1 },
-              open: { scale: 1 },
-            }}
-            transition={{ duration: 0.35, ease: EASE }}
+          <span
+            className={`absolute inset-0 rounded-full transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${accent} ${open ? 'scale-100' : 'scale-0 group-hover:scale-100'}`}
           />
-          <motion.span
-            className="relative"
-            variants={{
-              rest: { rotate: 0 },
-              hover: { rotate: 90 },
-              open: { rotate: 135 },
-            }}
-            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+          {/* Turns into an ×, with a little overshoot */}
+          <span
+            className={`relative transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${open ? 'rotate-135' : 'group-hover:rotate-90'}`}
           >
             <Plus className="size-5" strokeWidth={2} />
-          </motion.span>
-        </motion.span>
+          </span>
+        </span>
         <span className="sr-only">
           {open ? 'Masquer les détails' : 'Voir les détails'}
         </span>
@@ -422,6 +409,6 @@ function ItemRow({
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   )
 }

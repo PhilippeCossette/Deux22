@@ -2,17 +2,17 @@ import { createFileRoute } from '@tanstack/react-router'
 import { MotionConfig, motion } from 'motion/react'
 import { useRef } from 'react'
 
-import luchadorFlying from '#/assets/hero/luchador-flying.png'
-// PLACEHOLDER: replace with the welcome photo
-import welcomeImage from '#/assets/about/equipe-welcome.jpg'
+import welcomeImage from '#/assets/equipe/bienvenue.webp'
 import { FadeUp, RiseTitle, WordReveal } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
 import { HeroSecondary } from '#/components/hero/HeroSecondary'
 import { TEAM_BODY, TEAM_CLOSING, TEAM_LEAD, TEAM_ROLES } from '#/content/about'
 import { Flow } from '#/components/motion/Flow'
+import { PAGE_SEO } from '#/content/seo'
+import { seo } from '#/lib/seo'
 
 export const Route = createFileRoute('/equipe')({
-  head: () => ({ meta: [{ title: "L'équipe · Deux22" }] }),
+  head: () => seo(PAGE_SEO.equipe, '/equipe'),
   component: TeamPage,
 })
 
@@ -23,7 +23,7 @@ const TILTS = [-6, 4, -3, 7, -5, 3, -8, 5, -2, 6]
 function TeamPage() {
   return (
     <MotionConfig reducedMotion="user">
-      <main>
+      <main id="contenu" tabIndex={-1} className="outline-none">
         <Flow>
           <HeroSecondary title="L'équipe" subtitle="Ou la famille Deux22" />
 
@@ -49,13 +49,12 @@ function TeamPage() {
 
           {/* Welcome */}
           <section className="relative mx-auto max-w-[1280px] overflow-x-clip px-4 pb-24 sm:px-8 md:pb-36">
-            {/* PLACEHOLDER: swap welcomeImage (import at the top) for the real photo */}
             <FadeUp className="mb-8 md:mb-12">
               <img
                 src={welcomeImage}
                 alt=""
                 draggable={false}
-                className="bg-ink/5 aspect-video w-full rounded-lg object-cover  select-none"
+                className="bg-ink/5 aspect-video w-full rounded-lg object-cover select-none"
               />
             </FadeUp>
             <h2 className="text-[min(17vw,10rem)] leading-none uppercase">

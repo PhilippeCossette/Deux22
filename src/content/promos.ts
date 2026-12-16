@@ -3,13 +3,18 @@
  * file when the client asks for a change: no code to touch. Set any of
  * them to null to hide its card (the others fill the row).
  *
- * Photos go in src/assets/promos/ (JPG, about 1200px wide, 4:5 portrait
+ * Photos go in src/assets/promos/ (WebP or JPG, 1200 x 1500 px, 4:5 portrait
  * like an Instagram post).
  */
 
-import taco from '#/assets/promos/taco.jpg'
-import happyHour from '#/assets/promos/happy-hour.jpg'
-import espressoGalliano from '#/assets/promos/espresso-galliano.jpg'
+import taco from '#/assets/promos/mardi-tacos.webp'
+import happyHour from '#/assets/promos/happy-hour.webp'
+import espressoGalliano from '#/assets/promos/espresso-galliano.webp'
+import { MENU } from '#/content/drinks'
+
+// Happy hour times and discount come from the bar menu (drinks.ts), so
+// the home page and /menu always agree.
+const hh = MENU.happyHour
 
 /** Taco Tuesday: the photo, then the title with the price on its right. */
 export const TACO_TUESDAY: {
@@ -35,7 +40,7 @@ export const TACO_TUESDAY: {
 }
 
 /** Happy hour: the photo, then the title with the hours on its right,
- * and the deal under. Hours of the day: 15 = 15 h. */
+ * and the deal under. The hours and % are set in drinks.ts. */
 export const HAPPY_HOUR: {
   /** When it runs, under the title ("Tous les mardis") */
   label: string
@@ -50,9 +55,9 @@ export const HAPPY_HOUR: {
 } | null = {
   label: 'Tous les jours',
   title: 'Happy hour',
-  from: 15,
-  to: 18,
-  deal: '22 % de rabais sur tout ce qui se boit.',
+  from: parseInt(hh.start),
+  to: parseInt(hh.end),
+  deal: `${hh.discountPercent} % de rabais sur tout ce qui se boit.`,
   photo: happyHour,
   alt: 'Cocktail au rebord épicé avec un macaron jaune « Happy hour Deux22 », 15 h – 18 h',
 }

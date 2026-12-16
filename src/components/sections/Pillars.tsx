@@ -1,5 +1,4 @@
-import { Link, linkOptions } from '@tanstack/react-router'
-import type { LinkOptions } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import {
   AnimatePresence,
   MotionConfig,
@@ -15,56 +14,8 @@ import { useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '#/lib/use-prefers-reduced-motion'
 import { ArrowUpRight } from 'lucide-react'
 import type { MotionValue, Variants } from 'motion/react'
-
-// First Version I will decide
-import tacos from '#/assets/linksection/tostada-cutout.png'
-import character from '#/assets/linksection/navy-tshirt-cutout.png'
-import drink from '#/assets/linksection/red-cocktail-cutout.png'
-
-// Second Version I will decide
-// import tacos from '#/assets/linksection/luchadors-sharing-tacos.jpg'
-// import character from '#/assets/linksection/tshirts-on-brick-wall.jpg'
-// import drink from '#/assets/linksection/luchador-serving-beer.jpg'
-
-type Pillar = {
-  word: string
-  link: LinkOptions
-  tagline: string
-  /** Row fill on hover */
-  fill: string
-  /** Sticker that follows the cursor */
-  sticker: string
-  stickerClass: string
-}
-
-// Copy is placeholder: swap in the real descriptions and links.
-const PILLARS: Array<Pillar> = [
-  {
-    word: 'Bar',
-    link: linkOptions({ to: '/menu', search: { carte: 'bar' } }),
-    tagline: 'Mezcal, cocktails & bières locales',
-    fill: 'bg-sun-300',
-    sticker: drink,
-    stickerClass: 'w-56 -rotate-12',
-  },
-  {
-    word: 'Bouffe',
-    link: linkOptions({ to: '/menu', search: { carte: 'bouffe' } }),
-    tagline: 'Tacos, ceviche & cuisine de rue',
-    fill: 'bg-chili',
-    sticker: tacos,
-    stickerClass: 'w-80',
-  },
-  {
-    word: 'Boutique',
-    // the shop is the gallery's Boutique filter for now
-    link: linkOptions({ to: '/galerie', search: { filtre: 'boutique' } }),
-    tagline: 'Sauces, merch & épicerie',
-    fill: 'bg-luchador',
-    sticker: character,
-    stickerClass: 'w-80',
-  },
-]
+import { PILLARS } from '#/content/home'
+import type { Pillar } from '#/content/home'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
