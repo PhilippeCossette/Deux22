@@ -67,6 +67,11 @@ export const PAGE_SEO = {
     description:
       'T-shirts, hoodies, casquettes et accessoires Deux22, à magasiner sur place un verre à la main, au 222, rue Saint-Joseph Est à Québec.',
   },
+  privacy: {
+    title: 'Confidentialité',
+    description:
+      'Comment le site du Deux22 traite vos renseignements personnels : ce qui est recueilli, les services externes utilisés et vos droits.',
+  },
   notFound: {
     title: 'Page introuvable',
     description: 'Cette page n’existe pas ou a déménagé.',

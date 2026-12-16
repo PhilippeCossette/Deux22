@@ -28,7 +28,18 @@ export function Promos() {
         text={TACO_TUESDAY.text}
       />
     ),
-    HAPPY_HOUR && <HappyHourCard key="happy" {...HAPPY_HOUR} />,
+    HAPPY_HOUR && (
+      <PromoCard
+        key="happy"
+        label={HAPPY_HOUR.label}
+        photo={HAPPY_HOUR.photo}
+        alt={HAPPY_HOUR.alt}
+        title={HAPPY_HOUR.title}
+        // French style: a space before the h, and « à » between the hours
+        value={`${HAPPY_HOUR.from} h à ${HAPPY_HOUR.to} h`}
+        text={HAPPY_HOUR.deal}
+      />
+    ),
     DRINK && (
       <PromoCard
         key="drink"
@@ -108,7 +119,6 @@ function PromoCard({
   title,
   value,
   text,
-  extra,
 }: {
   /** When it runs ("Tous les mardis"), under the rule */
   label: string
@@ -119,8 +129,6 @@ function PromoCard({
   value?: string
   /** Optional description, after the label */
   text?: string
-  /** Anything else at the bottom (the happy hour's live dot) */
-  extra?: ReactNode
 }) {
   return (
     <article>
@@ -162,7 +170,6 @@ function PromoCard({
       {text && (
         <p className="text-ink/70 mt-1 text-base leading-snug">{text}</p>
       )}
-      {extra}
     </article>
   )
 }
@@ -243,75 +250,5 @@ function FitText({
         {children}
       </span>
     </div>
-  )
-}
-
-/* ------------------------------------------------------------------ */
-/* Happy hour: a promo like the others, plus a dot that pulses while   */
-/* it's happening (Québec time).                                       */
-/* ------------------------------------------------------------------ */
-
-/** Hour of the day in Québec, minutes as a fraction */
-function hourInQuebec() {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Toronto',
-    hourCycle: 'h23',
-    hour: 'numeric',
-    minute: 'numeric',
-  }).formatToParts(new Date())
-  const get = (t: string) => Number(parts.find((p) => p.type === t)?.value)
-  return get('hour') + get('minute') / 60
-}
-
-function HappyHourCard({
-  label,
-  title,
-  from,
-  to,
-  deal,
-  photo,
-  alt,
-}: {
-  label: string
-  title: string
-  from: number
-  to: number
-  deal: string
-  photo: Photo
-  alt: string
-}) {
-  // Browser only (the server doesn't know the visitor's "now"), each minute
-  const [on, setOn] = useState(false)
-  useEffect(() => {
-    const tick = () => {
-      const h = hourInQuebec()
-      setOn(h >= from && h < to)
-    }
-    tick()
-    const id = setInterval(tick, 60_000)
-    return () => clearInterval(id)
-  }, [from, to])
-
-  return (
-    <PromoCard
-      label={label}
-      photo={photo}
-      alt={alt}
-      title={title}
-      // French style: a space before the h, and « à » between the hours
-      value={`${from} h à ${to} h`}
-      text={deal}
-      extra={
-        on && (
-          <p className="mt-3 flex items-center gap-2 text-sm font-bold">
-            <span className="relative flex size-2.5">
-              <span className="bg-chili absolute inset-0 animate-ping rounded-full opacity-75" />
-              <span className="bg-chili relative size-2.5 rounded-full" />
-            </span>
-            En ce moment
-          </p>
-        )
-      }
-    />
   )
 }

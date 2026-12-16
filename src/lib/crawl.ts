@@ -10,6 +10,7 @@ const PAGES: Array<{ path: string; priority: number }> = [
   { path: '/la-place', priority: 0.8 },
   { path: '/galerie', priority: 0.6 },
   { path: '/galerie?filtre=boutique', priority: 0.7 },
+  { path: '/confidentialite', priority: 0.2 },
 ]
 
 const xml = (s: string) => s.replace(/&/g, '&amp;')
