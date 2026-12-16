@@ -1,10 +1,4 @@
-import drinkCut from '#/assets/stickers/cocktail-rouge.webp?photo'
-import drink from '#/assets/menu/luchador-qui-sert-une-biere.webp?photo'
-import shopCut from '#/assets/stickers/t-shirt-marine.webp?photo'
-import shop from '#/assets/menu/t-shirts-sur-un-mur-de-briques.webp?photo'
-import tacosCut from '#/assets/stickers/tostada.webp?photo'
-import tacos from '#/assets/menu/luchadors-qui-partagent-des-tacos.webp?photo'
-import type { Shot } from '#/components/menu/Gallery'
+import type { GalleryTag } from '#/content/gallery'
 
 /* The /menu page around the lists. The dishes are in food.ts, the drinks
  * (and happy hour) in drinks.ts. */
@@ -23,12 +17,22 @@ export const MENU_TABS: Array<{ key: Carte; label: string; fill: string }> = [
   { key: 'bar', label: 'Bar', fill: 'bg-sun-300' },
 ]
 
-/** Photo strip under the menu. `bg` is the colour behind a cut-out. */
-export const MENU_SHOTS: Array<Shot> = [
-  { src: tacos, alt: 'Tacos partagés entre luchadors masqués' },
-  { src: drink, alt: 'Luchador servant une bière au comptoir' },
-  { src: shop, alt: 'T-shirts Deux22 sur le mur de briques' },
-  { src: drinkCut, alt: 'Cocktail rouge à la lime', bg: 'bg-sun-300' },
-  { src: shopCut, alt: 'T-shirt Deux22', bg: 'bg-luchador' },
-  { src: tacosCut, alt: 'Un taco garni', bg: 'bg-chili' },
-]
+/**
+ * "En images" under each menu: photos picked from a gallery folder
+ * (src/assets/gallery/<folder>/), shuffled, a new pick every day.
+ */
+export const MENU_GALLERY: Record<
+  Carte,
+  { folder: GalleryTag; count: number; text: string }
+> = {
+  bouffe: {
+    folder: 'bouffe',
+    count: 10,
+    text: 'Un aperçu de ce qui sort de la cuisine.',
+  },
+  bar: {
+    folder: 'bar',
+    count: 10,
+    text: 'Un aperçu de ce qui se passe au comptoir.',
+  },
+}

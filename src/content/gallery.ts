@@ -108,3 +108,34 @@ export const GALLERY: Array<Shot & { tag: GalleryTag }> = Array.from(
   { length: Math.max(...LISTS.map((l) => l.length)) },
   (_, i) => LISTS.map((l) => l.at(i)).filter((s) => s !== undefined),
 ).flat()
+
+/* ------------------------------------------------------------------ */
+/* A few photos from one folder, in a shuffled order (menu page)       */
+/* ------------------------------------------------------------------ */
+
+// Small seeded random generator: the same seed gives the same order, so
+// the server and the browser pick the same photos.
+const seeded = (text: string) => {
+  let h = 2166136261
+  for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), h | 1)
+    h ^= h + Math.imul(h ^ (h >>> 7), h | 61)
+    return ((h ^ (h >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+/**
+ * `count` photos from a gallery folder, shuffled. The pick changes every
+ * day (not on every visit, so the page doesn't flash while loading).
+ */
+export function pickShots(tag: GalleryTag, count: number): Array<Shot> {
+  const day = new Date().toISOString().slice(0, 10)
+  const random = seeded(`${tag}-${day}`)
+  const list = [...LISTS[GALLERY_TAGS.indexOf(tag)]]
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[list[i], list[j]] = [list[j], list[i]]
+  }
+  return list.slice(0, count)
+}
