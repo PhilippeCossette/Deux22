@@ -14,7 +14,7 @@ controls. After a change, the site updates by itself in `npm run dev`.
 | Home **promos**: Mardi tacos, happy hour photo, cocktail du moment            | `promos.ts`   |
 | Home: the three big rows "Bar / Bouffe / Boutique"                            | `home.ts`     |
 | About text: concept, team, the place, and the photo cards linking those pages | `about.ts`    |
-| Menu page: hero titles, Bouffe/Bar switch, the "En images" photos             | `menu.ts`     |
+| Menu page: hero titles, Bouffe/Bar switch, how many "En images" photos        | `menu.ts`     |
 | Gallery photo details (captions, prices shown in the viewer)                  | `gallery.ts`  |
 | Scrolling bands under the heroes                                              | `banners.ts`  |
 | Navigation links (top bar, mobile menu)                                       | `nav.ts`      |
@@ -37,7 +37,6 @@ versions (400 and 800 px) by itself, and phones download those.
 | `promos/`                 | Home promo cards (4:5 portrait)                                         | 1200 × 1500  |
 | `la-place/`               | The four spots on /la-place                                             | 1240 px wide |
 | `explore/`                | Photo cards for concept / team / place                                  | 1000 px wide |
-| `menu/`                   | Photos under the menu                                                   | 1200 px wide |
 | `equipe/`                 | Wide photo above "Bienvenue au Deux22!" (16:9)                          | 2048 × 1152  |
 | `stickers/`               | Cut-outs on a transparent background                                    | 1000 px wide |
 | `illustrations/`, `hero/` | Luchador drawings (do not resize: their position is measured in pixels) | —            |
@@ -45,7 +44,8 @@ versions (400 and 800 px) by itself, and phones download those.
 **Gallery:** just drop a photo into the right folder and it appears. The
 file name becomes the description read by screen readers and Google:
 `03-margarita-au-piment.webp` → "Margarita au piment". The number at the
-front sets the order. A `.png` is treated as a cut-out (coloured
+front sets the order. The menu page also shows 10 photos from `bouffe/`
+(food menu) or `bar/` (drinks menu), a new pick every day. A `.png` is treated as a cut-out (coloured
 background).
 
 ## In `/public`
@@ -53,9 +53,12 @@ background).
 - `og-image.jpg`: the image shown when the site is shared (1200 × 630).
 - `favicon-*.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`:
   icons (browser tab, phone home screen).
-- `sitemap.xml`: list of pages for Google. Add a line if a page is created.
-- `robots.txt`: lets search engines and AI assistants read the site.
 
-`/llms.txt` (a summary of the site for AI assistants) and the Google
-structured data (hours, address, menu) are generated automatically from the
-files above: nothing to maintain.
+`/llms.txt` (a summary of the site for AI assistants), `/sitemap.xml`,
+`/robots.txt` and the Google structured data (hours, address, menu) are
+generated automatically from the files above: nothing to maintain. A new
+page goes in the sitemap list in `src/lib/crawl.ts`.
+
+The site address used in share cards and the sitemap is set by itself from
+the Vercel domain (see `vite.config.ts`). Vercel preview links are kept out
+of Google.

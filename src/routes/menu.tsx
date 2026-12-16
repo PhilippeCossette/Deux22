@@ -12,7 +12,8 @@ import { MENU } from '#/content/drinks'
 import { FOOD } from '#/content/food'
 import { Flow } from '#/components/motion/Flow'
 
-import { MENU_HEROES, MENU_SHOTS, MENU_TABS } from '#/content/menu'
+import { MENU_GALLERY, MENU_HEROES, MENU_TABS } from '#/content/menu'
+import { pickShots } from '#/content/gallery'
 import type { Carte } from '#/content/menu'
 import { PAGE_SEO } from '#/content/seo'
 import { seo } from '#/lib/seo'
@@ -138,12 +139,19 @@ function MenuPage() {
               </h2>
               <FadeUp>
                 <p className="text-ink/70 max-w-xs text-base md:text-right">
-                  Un aperçu du bar, de la bouffe et de la boutique.
+                  {MENU_GALLERY[carte].text}
                 </p>
               </FadeUp>
             </div>
             <Suspense>
-              <Gallery shots={MENU_SHOTS} />
+              {/* Photos from the gallery folder of the menu shown */}
+              <Gallery
+                key={carte}
+                shots={pickShots(
+                  MENU_GALLERY[carte].folder,
+                  MENU_GALLERY[carte].count,
+                )}
+              />
             </Suspense>
           </section>
 

@@ -8,8 +8,28 @@ import viteReact from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { imagetools } from 'vite-imagetools'
 
+// The site's public address, used in share cards, canonical links, the
+// sitemap and robots.txt. Set SITE_URL to force one; otherwise on Vercel it
+// is the deployment's own address (the production domain in production),
+// so it follows the domain when deux22.com is moved to this site.
+const env = process.env
+const vercelHost =
+  env.VERCEL_ENV === 'production'
+    ? env.VERCEL_PROJECT_PRODUCTION_URL
+    : (env.VERCEL_BRANCH_URL ?? env.VERCEL_URL)
+const siteUrl = (
+  env.SITE_URL ??
+  (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000')
+).replace(/\/$/, '')
+// Only the production site should be in search results
+const indexable = !env.VERCEL_ENV || env.VERCEL_ENV === 'production'
+
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
+  define: {
+    'import.meta.env.VITE_SITE_URL': JSON.stringify(siteUrl),
+    'import.meta.env.VITE_INDEXABLE': JSON.stringify(indexable),
+  },
   // Nitro builds the server output. On Vercel it picks the Vercel preset by
   // itself (writes .vercel/output); locally it builds a Node server in .output.
   plugins: [

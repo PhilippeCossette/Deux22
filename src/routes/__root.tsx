@@ -9,7 +9,7 @@ import { SiteNav } from '#/components/nav/SiteNav'
 import { SiteFooter } from '#/components/footer/SiteFooter'
 import { NotFound } from '#/components/page/NotFound'
 import { BUSINESS_JSON_LD, DEFAULT_META, seo } from '#/lib/seo'
-import { PAGE_SEO } from '#/content/seo'
+import { PAGE_SEO, SITE } from '#/content/seo'
 
 export const Route = createRootRoute({
   head: ({ matches }) => {
@@ -23,7 +23,10 @@ export const Route = createRootRoute({
       meta: [
         ...DEFAULT_META,
         ...page.meta,
-        ...(notFound ? [{ name: 'robots', content: 'noindex' }] : []),
+        // The 404 and preview deployments stay out of search results
+        ...(notFound || !SITE.indexable
+          ? [{ name: 'robots', content: 'noindex' }]
+          : []),
       ],
       links: [
         { rel: 'stylesheet', href: appCss },

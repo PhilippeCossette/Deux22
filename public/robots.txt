@@ -1,6 +1,0 @@
-# Search engines and AI assistants are welcome: the more of them know
-# the hours and the address, the better.
-User-agent: *
-Allow: /
-
-Sitemap: https://deux22.com/sitemap.xml
