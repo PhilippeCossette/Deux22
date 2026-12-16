@@ -11,7 +11,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
-  MapPin,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -19,7 +18,6 @@ import type { ReactNode } from 'react'
 import { EASE } from '#/components/motion/primitives'
 import {
   NAV_CTA,
-  NAV_DIRECTIONS,
   NAV_LINKS,
   isCurrent,
   isSubCurrent,
@@ -354,6 +352,13 @@ const ORIGIN = 'calc(100% - 2.6rem) 2.6rem'
 const BIG =
   'font-display hover:text-cream inline-block text-[min(15vw,6.5rem)] leading-[1.02] uppercase transition-colors'
 
+/** One line's mask: room above the capitals (for É, À and the letters'
+ * own overshoot), 0.3 of the big words' size. Written out instead of em
+ * so the row keeps the page's font size (and line height). The negative
+ * margin cancels it out in the layout. */
+const MASK =
+  'pointer-events-none -mt-[calc(0.3*min(15vw,6.5rem))] overflow-hidden pt-[calc(0.3*min(15vw,6.5rem))]'
+
 const SUB_BACK =
   'text-ink/80 hover:text-cream inline-flex items-center gap-2 py-2 text-sm font-bold tracking-wide uppercase transition-colors'
 const SUB_BLURB = 'text-ink/70 mt-1 mb-3 block text-sm font-medium'
@@ -415,21 +420,18 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
               the tallest one, whichever is showing */}
           <ul aria-hidden="true" className="invisible space-y-1">
             {NAV_LINKS.map((l) => (
-              <li key={l.label} className="-mt-[0.3em] pt-[0.3em]">
+              <li key={l.label} className={MASK}>
                 <span className={BIG}>{l.label}</span>
               </li>
             ))}
           </ul>
           {NAV_LINKS.filter((l) => l.sub).map((l) => (
             <ul key={l.to} aria-hidden="true" className="invisible space-y-1">
-              <li className="-mt-[0.3em] pt-[0.3em]">
+              <li className={MASK}>
                 <span className={SUB_BACK}>{l.label}</span>
               </li>
               {l.sub?.map((c) => (
-                <li
-                  key={c.label}
-                  className="-mt-[0.3em] overflow-hidden pt-[0.3em]"
-                >
+                <li key={c.label} className={MASK}>
                   <span className={BIG}>{c.label}</span>
                   <span className={SUB_BLURB}>{c.blurb}</span>
                 </li>
@@ -530,19 +532,6 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
             {NAV_CTA.label}
             <ArrowUpRight aria-hidden="true" className="size-5" />
           </a>
-          <a
-            href={NAV_DIRECTIONS}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Itinéraire vers le Deux22"
-            title="Itinéraire"
-            className="group text-ink hover:text-cream inline-flex p-1 transition-colors"
-          >
-            <MapPin
-              aria-hidden="true"
-              className="size-7 transition-transform duration-300 group-hover:-translate-y-0.5"
-            />
-          </a>
         </motion.div>
       </nav>
     </motion.div>
@@ -561,12 +550,14 @@ function MaskLine({
   children: ReactNode
 }) {
   return (
-    <li className="-mt-[0.3em] overflow-hidden pt-[0.3em]">
+    <li className={MASK}>
+      {/* Moved far enough (past the 0.3em of room above) that no part of
+          the letters peeks into the mask before or after */}
       <motion.div
-        initial={{ y: '110%', rotate: 4 }}
+        initial={{ y: '150%', rotate: 4 }}
         animate={{ y: '0%', rotate: 0 }}
         exit={{
-          y: '-110%',
+          y: '-150%',
           transition: {
             duration: 0.3,
             ease: [0.5, 0, 0.75, 0],
@@ -574,7 +565,7 @@ function MaskLine({
           },
         }}
         transition={{ duration: 0.8, ease: EASE, delay: delay + i * 0.07 }}
-        className="origin-bottom-left"
+        className="pointer-events-auto origin-bottom-left"
       >
         {children}
       </motion.div>

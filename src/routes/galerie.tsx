@@ -61,7 +61,7 @@ function GalleryPage() {
               <div
                 role="group"
                 aria-label="Filtrer les photos"
-                className="bg-ink/5 flex rounded-full p-1"
+                className="bg-ink/5 no-scrollbar flex max-w-full overflow-x-auto rounded-full p-1"
               >
                 {GALLERY_FILTERS.map((f) => {
                   const on = active === f.key
@@ -83,7 +83,7 @@ function GalleryPage() {
                           resetScroll: false,
                         })
                       }
-                      className="text-ink relative rounded-full px-4 py-2 text-sm font-bold md:px-6 md:text-base"
+                      className="text-ink relative shrink-0 rounded-full px-3 py-2 text-sm font-bold whitespace-nowrap sm:px-4 md:px-6 md:text-base"
                     >
                       {on && (
                         <motion.span

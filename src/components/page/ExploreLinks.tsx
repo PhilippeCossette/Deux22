@@ -2,9 +2,9 @@ import { Link } from '@tanstack/react-router'
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 
-import tacos from '#/assets/linksection/luchadors-sharing-tacos.jpg'
-import drink from '#/assets/linksection/luchador-serving-beer.jpg'
-import shop from '#/assets/linksection/tshirts-on-brick-wall.jpg'
+import concept from '#/assets/about/concept-image.jpg'
+import team from '#/assets/about/equipe_image.jpg'
+import place from '#/assets/about/place-image.jpg'
 import { EASE } from '#/components/motion/primitives'
 
 export type PageKey = 'concept' | 'equipe' | 'place'
@@ -26,7 +26,7 @@ const PAGES: Array<{
     title: 'Le concept',
     line: '3 en 1 depuis 2015',
     fill: 'bg-sun-300',
-    img: tacos,
+    img: concept,
     imgPos: 'object-[50%_40%]',
   },
   {
@@ -35,7 +35,7 @@ const PAGES: Array<{
     title: "L'équipe",
     line: 'Du monde qui aime le monde',
     fill: 'bg-chili',
-    img: drink,
+    img: team,
     imgPos: 'object-[50%_30%]',
   },
   {
@@ -44,7 +44,7 @@ const PAGES: Array<{
     title: 'La place',
     line: 'En plein cœur de St-Roch',
     fill: 'bg-luchador',
-    img: shop,
+    img: place,
     imgPos: 'object-[50%_35%]',
   },
 ]

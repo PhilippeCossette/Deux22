@@ -1,9 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { MotionConfig, motion } from 'motion/react'
 
-import drink from '#/assets/linksection/luchador-serving-beer.jpg'
-import shop from '#/assets/linksection/tshirts-on-brick-wall.jpg'
-import tacos from '#/assets/linksection/luchadors-sharing-tacos.jpg'
+import bar from '#/assets/about/la-place-bar.jpg'
+import shop from '#/assets/about/la-place-boutique.jpg'
+import table from '#/assets/about/la-place-table.jpg'
+import terrasse from '#/assets/about/la-place-terrasse.jpg'
 import { EASE, FadeUp, WordReveal } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
 import { HeroSecondary } from '#/components/hero/HeroSecondary'
@@ -24,14 +25,14 @@ const SPOTS = [
     title: 'Le bar',
     line: 'Siroter un drink au comptoir du bar.',
     fill: 'bg-sun-300',
-    img: drink,
+    img: bar,
     imgPos: 'object-[50%_35%]',
   },
   {
     title: 'Les tables bistro',
     line: 'Manger entre amis aux tables bistro.',
     fill: 'bg-chili',
-    img: tacos,
+    img: table,
     imgPos: 'object-[50%_45%]',
   },
   {
@@ -45,7 +46,7 @@ const SPOTS = [
     title: 'La terrasse intérieure',
     line: 'Le bonheur des habitués de la place.',
     fill: 'bg-lime',
-    img: drink, // TODO: a photo of the terrace
+    img: terrasse,
     imgPos: 'object-[50%_75%]',
   },
 ]
