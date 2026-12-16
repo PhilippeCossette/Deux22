@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { MotionConfig, motion } from 'motion/react'
 import { useRef } from 'react'
 
-import welcomeImage from '#/assets/equipe/bienvenue.webp'
+import welcomeImage from '#/assets/equipe/bienvenue.webp?photo&wide'
 import { FadeUp, RiseTitle, WordReveal } from '#/components/motion/primitives'
 import { ExploreLinks } from '#/components/page/ExploreLinks'
 import { HeroSecondary } from '#/components/hero/HeroSecondary'
@@ -51,7 +51,11 @@ function TeamPage() {
           <section className="relative mx-auto max-w-[1280px] overflow-x-clip px-4 pb-24 sm:px-8 md:pb-36">
             <FadeUp className="mb-8 md:mb-12">
               <img
-                src={welcomeImage}
+                src={welcomeImage.src}
+                srcSet={welcomeImage.srcset}
+                sizes="(min-width: 1280px) 1216px, 100vw"
+                width={welcomeImage.w}
+                height={welcomeImage.h}
                 alt=""
                 draggable={false}
                 className="bg-ink/5 aspect-video w-full rounded-lg object-cover select-none"

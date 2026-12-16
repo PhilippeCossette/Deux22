@@ -1,13 +1,14 @@
 import { words } from '#/components/motion/primitives'
 import type { Token } from '#/components/motion/primitives'
 
-import conceptPhoto from '#/assets/explore/le-concept.webp'
-import teamPhoto from '#/assets/explore/l-equipe.webp'
-import placePhoto from '#/assets/explore/la-place.webp'
-import spotBar from '#/assets/la-place/bar.webp'
-import spotShop from '#/assets/la-place/boutique.webp'
-import spotTable from '#/assets/la-place/table.webp'
-import spotTerrasse from '#/assets/la-place/terrasse.webp'
+import type { Photo } from '#/lib/photo'
+import conceptPhoto from '#/assets/explore/le-concept.webp?photo'
+import teamPhoto from '#/assets/explore/l-equipe.webp?photo'
+import placePhoto from '#/assets/explore/la-place.webp?photo'
+import spotBar from '#/assets/la-place/bar.webp?photo'
+import spotShop from '#/assets/la-place/boutique.webp?photo'
+import spotTable from '#/assets/la-place/table.webp?photo'
+import spotTerrasse from '#/assets/la-place/terrasse.webp?photo'
 
 /* All the "about" copy in one place. */
 
@@ -96,7 +97,7 @@ export const ABOUT_PAGES: Array<{
   line: string
   fill: string
   /** Full-bleed background photo */
-  img: string
+  img: Photo
   /** object-position, to keep the subject in frame */
   imgPos: string
 }> = [

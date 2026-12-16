@@ -7,9 +7,10 @@
  * like an Instagram post).
  */
 
-import taco from '#/assets/promos/mardi-tacos.webp'
-import happyHour from '#/assets/promos/happy-hour.webp'
-import espressoGalliano from '#/assets/promos/espresso-galliano.webp'
+import type { Photo } from '#/lib/photo'
+import taco from '#/assets/promos/mardi-tacos.webp?photo'
+import happyHour from '#/assets/promos/happy-hour.webp?photo'
+import espressoGalliano from '#/assets/promos/espresso-galliano.webp?photo'
 import { MENU } from '#/content/drinks'
 
 // Happy hour times and discount come from the bar menu (drinks.ts), so
@@ -26,7 +27,7 @@ export const TACO_TUESDAY: {
   unit: string
   /** One line under the title */
   text: string
-  photo: string
+  photo: Photo
   /** Describes the photo, for screen readers */
   alt: string
 } | null = {
@@ -49,7 +50,7 @@ export const HAPPY_HOUR: {
   to: number
   /** One line under the title */
   deal: string
-  photo: string
+  photo: Photo
   /** Describes the photo, for screen readers */
   alt: string
 } | null = {
@@ -67,7 +68,7 @@ export const DRINK: {
   label: string
   name: string
   text: string
-  photo: string
+  photo: Photo
   /** Describes the photo, for screen readers */
   alt: string
 } | null = {

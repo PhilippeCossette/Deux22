@@ -76,7 +76,9 @@ function Spots() {
             <div className="relative">
               <div className="ring-ink aspect-[4/3] overflow-hidden rounded-[0.35rem] ring-2">
                 <img
-                  src={spot.img}
+                  src={spot.img.src}
+                  srcSet={spot.img.srcset}
+                  sizes="(min-width: 768px) min(50vw, 620px), 100vw"
                   alt={spot.title}
                   draggable={false}
                   loading="lazy"

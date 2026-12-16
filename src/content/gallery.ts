@@ -1,4 +1,5 @@
 import type { Shot } from '#/components/menu/Gallery'
+import type { Photo } from '#/lib/photo'
 
 /* ------------------------------------------------------------------ */
 /* Gallery photos: drop them in a folder, that's it                    */
@@ -60,10 +61,11 @@ const GALLERY_DETAILS: Record<string, Partial<Shot>> = {
 
 /* ------------------------------------------------------------------ */
 
-// Vite finds the files at build time and gives each one its URL
-const FILES = import.meta.glob<string>(
+// Vite finds the files at build time and makes each one in several
+// widths (see ?photo in vite.config.ts)
+const FILES = import.meta.glob<Photo>(
   '/src/assets/gallery/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}',
-  { eager: true, query: '?url', import: 'default' },
+  { eager: true, query: '?photo', import: 'default' },
 )
 
 // Colours taken in turn by the PNGs that don't pick one

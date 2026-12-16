@@ -33,7 +33,9 @@ export function ExploreLinks({ exclude }: { exclude?: PageKey }) {
             >
               {/* Background photo */}
               <motion.img
-                src={p.img}
+                src={p.img.src}
+                srcSet={p.img.srcset}
+                sizes="(min-width: 768px) min(34vw, 430px), 100vw"
                 alt=""
                 aria-hidden="true"
                 draggable={false}

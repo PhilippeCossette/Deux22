@@ -28,6 +28,8 @@ the Google descriptions and `/llms.txt` read it from there.
 
 Photos live in `src/assets/`, one folder per use. Names are in French, in
 lower case with dashes (`mardi-tacos.webp`). WebP is preferred; JPG works too.
+Add each photo once, at the size below: the build makes the smaller
+versions (400 and 800 px) by itself, and phones download those.
 
 | Folder                    | Use                                                                     | Minimum size |
 | ------------------------- | ----------------------------------------------------------------------- | ------------ |

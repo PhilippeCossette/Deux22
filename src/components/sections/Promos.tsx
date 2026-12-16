@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import { RiseTitle } from '#/components/motion/primitives'
 import { DRINK, HAPPY_HOUR, TACO_TUESDAY } from '#/content/promos'
 import { usePrefersReducedMotion } from '#/lib/use-prefers-reduced-motion'
+import type { Photo } from '#/lib/photo'
 
 /**
  * Home page, after the three links: on a cream band, a full-width
@@ -111,7 +112,7 @@ function PromoCard({
 }: {
   /** When it runs ("Tous les mardis"), under the rule */
   label: string
-  photo: string
+  photo: Photo
   alt: string
   title: string
   /** Price or hours, on the title's line (optional) */
@@ -168,7 +169,7 @@ function PromoCard({
 
 /** A photo filling its frame, drifting slightly inside it while the page
  * scrolls (a gentle parallax; still for reduced motion). */
-function ParallaxPhoto({ src, alt }: { src: string; alt: string }) {
+function ParallaxPhoto({ src, alt }: { src: Photo; alt: string }) {
   const ref = useRef<HTMLImageElement>(null)
   const still = usePrefersReducedMotion()
   const { scrollYProgress } = useScroll({
@@ -183,7 +184,10 @@ function ParallaxPhoto({ src, alt }: { src: string; alt: string }) {
   return (
     <motion.img
       ref={ref}
-      src={src}
+      src={src.src}
+      srcSet={src.srcset}
+      // the card is at most 28rem wide, a third of the row from md
+      sizes="(min-width: 768px) min(34vw, 420px), min(100vw, 28rem)"
       alt={alt}
       loading="lazy"
       draggable={false}
@@ -273,7 +277,7 @@ function HappyHourCard({
   from: number
   to: number
   deal: string
-  photo: string
+  photo: Photo
   alt: string
 }) {
   // Browser only (the server doesn't know the visitor's "now"), each minute

@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { EASE, RiseTitle } from '#/components/motion/primitives'
+import { reveal } from '#/lib/reveal'
 import type { MenuCategory, MenuItem, MenuOptions } from '#/content/drinks'
 
 /* ------------------------------------------------------------------ */
@@ -222,16 +223,16 @@ function Category({
 
       <ul className="border-ink/15 border-t">
         {category.items.map((item, i) => (
-          <motion.li
+          // Fades up when scrolled to: plain CSS + one shared observer
+          // (lib/reveal), not a motion component per row
+          <li
             key={`${item.name}-${i}`}
-            className="border-ink/15 border-b"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ duration: 0.6, ease: EASE, delay: (i % 6) * 0.04 }}
+            ref={reveal}
+            style={{ transitionDelay: `${(i % 6) * 40}ms` }}
+            className="border-ink/15 translate-y-4 border-b opacity-0 transition-[opacity,translate] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 data-shown:translate-y-0 data-shown:opacity-100"
           >
             <ItemRow item={item} accent={accent} options={options} />
-          </motion.li>
+          </li>
         ))}
       </ul>
     </section>

@@ -1,9 +1,9 @@
-import drinkCut from '#/assets/stickers/cocktail-rouge.webp'
-import drink from '#/assets/menu/luchador-qui-sert-une-biere.webp'
-import shopCut from '#/assets/stickers/t-shirt-marine.webp'
-import shop from '#/assets/menu/t-shirts-sur-un-mur-de-briques.webp'
-import tacosCut from '#/assets/stickers/tostada.webp'
-import tacos from '#/assets/menu/luchadors-qui-partagent-des-tacos.webp'
+import drinkCut from '#/assets/stickers/cocktail-rouge.webp?photo'
+import drink from '#/assets/menu/luchador-qui-sert-une-biere.webp?photo'
+import shopCut from '#/assets/stickers/t-shirt-marine.webp?photo'
+import shop from '#/assets/menu/t-shirts-sur-un-mur-de-briques.webp?photo'
+import tacosCut from '#/assets/stickers/tostada.webp?photo'
+import tacos from '#/assets/menu/luchadors-qui-partagent-des-tacos.webp?photo'
 import type { Shot } from '#/components/menu/Gallery'
 
 /* The /menu page around the lists. The dishes are in food.ts, the drinks

@@ -7,9 +7,10 @@ import type { MotionValue } from 'motion/react'
 
 import { EASE } from '#/components/motion/primitives'
 import { usePrefersReducedMotion } from '#/lib/use-prefers-reduced-motion'
+import type { Photo } from '#/lib/photo'
 
 export type Shot = {
-  src: string
+  src: Photo
   alt: string
   /** For cut-out images: a colour behind them, shown whole instead of cropped */
   bg?: string
@@ -132,7 +133,13 @@ function Tile({
             className={`absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105 ${shot.bg ?? ''}`}
           >
             <motion.img
-              src={shot.src}
+              src={shot.src.src}
+              srcSet={shot.src.srcset}
+              sizes={
+                className.includes('col-span-2')
+                  ? '(min-width: 768px) min(50vw, 640px), 100vw'
+                  : '(min-width: 768px) min(25vw, 320px), 50vw'
+              }
               alt=""
               loading={eager ? 'eager' : 'lazy'}
               fetchPriority={eager ? 'high' : 'auto'}
@@ -211,7 +218,9 @@ function Lightbox({
           <AnimatePresence initial={false} custom={dir} mode="popLayout">
             <motion.img
               key={index}
-              src={shot.src}
+              src={shot.src.src}
+              srcSet={shot.src.srcset}
+              sizes="(min-width: 768px) 80vw, 100vw"
               alt={shot.alt}
               custom={dir}
               draggable={false}
